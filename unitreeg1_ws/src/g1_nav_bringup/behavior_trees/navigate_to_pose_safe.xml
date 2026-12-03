@@ -1,0 +1,17 @@
+<!-- Replan and follow. On planning/control failure, stop and report failure.
+     Automatic 0.30 m backup caused unexpected rearward motion during the
+     operator's close table approach tests. Recovery must be requested by the
+     operator, rather than silently moving away from a forward goal. -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="NavigateWithReplanning">
+      <RateController hz="0.5">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+      </RateController>
+      <!-- Select the normal checker explicitly: Humble rejects an empty ID
+           when multiple goal checkers are configured. -->
+      <FollowPath path="{path}" controller_id="FollowPath"
+                  goal_checker_id="goal_checker"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

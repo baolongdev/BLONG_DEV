@@ -1,0 +1,345 @@
+@import "tailwindcss";
+/* shadcn/ui enter–exit animations (animate-in/out, fade/zoom/slide, accordion…).
+   Tailwind v4 alone doesn't generate these utilities, so without this import the
+   Popover/Tooltip/Dialog/Accordion etc. snap instead of animating. */
+@import "tw-animate-css";
+
+/* Theme changes must be atomic. Buttons use transition-colors; allowing that
+   transition during a palette swap causes visible background flashing. */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Thermal scale: deliberately kept outside Tailwind's named palette so the
+   dashboard can tune the exact HSL contrast in one place. */
+.thermal-temp {
+  font-weight: 600;
+  color: hsl(0 0% 100%);
+}
+
+.thermal-temp-normal {
+  background: hsl(0 58% 58%);
+}
+
+.thermal-temp-elevated {
+  background: hsl(0 62% 50%);
+}
+
+.thermal-temp-warm {
+  background: hsl(0 66% 42%);
+}
+
+.thermal-temp-high {
+  background: hsl(0 70% 34%);
+}
+
+.thermal-temp-unknown {
+  background: hsl(220 10% 48%);
+  color: hsl(0 0% 100%);
+}
+
+@theme inline {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar-background: var(--sidebar-background);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.375rem;
+  --background: oklch(0.99 0 0);
+  --foreground: oklch(0.14 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0 0);
+  --primary: oklch(0.2 0 0);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.96 0 0);
+  --secondary-foreground: oklch(0.24 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.42 0 0);
+  --accent: oklch(0.93 0 0);
+  --accent-foreground: oklch(0.2 0 0);
+  --destructive: oklch(0.55 0.2 25);
+  --success: oklch(0.55 0.15 145);
+  --success-foreground: oklch(0.99 0 0);
+  --warning: oklch(0.75 0.16 75);
+  --warning-foreground: oklch(0.2 0.02 75);
+  --border: oklch(0.82 0 0);
+  --input: oklch(0.82 0 0);
+  --ring: oklch(0.2 0 0);
+
+  /* shadcn Sidebar — OKLCH values (consistent with the rest of the theme) */
+  --sidebar-background: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.35 0.01 260);
+  --sidebar-primary: oklch(0.2 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.96 0.005 260);
+  --sidebar-accent-foreground: oklch(0.2 0 0);
+  --sidebar-border: oklch(0.91 0.005 260);
+  --sidebar-ring: oklch(0.6 0.15 260);
+  --sidebar-width: 16rem;
+  --sidebar-width-mobile: 18rem;
+
+  /* Scrollbar */
+  --scrollbar-size: 10px;
+  --scrollbar-thumb: oklch(0.5 0 0 / 0.32);
+  --scrollbar-thumb-hover: oklch(0.45 0 0 / 0.55);
+}
+
+.dark {
+  --background: oklch(0.16 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.2 0.01 260);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.2 0.01 260);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.9 0 0);
+  --primary-foreground: oklch(0.16 0 0);
+  --secondary: oklch(0.26 0.01 260);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.24 0.01 260);
+  --muted-foreground: oklch(0.68 0 0);
+  --accent: oklch(0.28 0.01 260);
+  --accent-foreground: oklch(0.95 0 0);
+  --destructive: oklch(0.6 0.2 25);
+  --success: oklch(0.65 0.15 145);
+  --success-foreground: oklch(0.16 0.02 145);
+  --warning: oklch(0.75 0.16 75);
+  --warning-foreground: oklch(0.16 0.02 75);
+  --border: oklch(0.3 0.01 260);
+  --input: oklch(0.3 0.01 260);
+  --ring: oklch(0.6 0.15 260);
+
+  --sidebar-background: oklch(0.2 0.01 260);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.985 0 0);
+  --sidebar-primary-foreground: oklch(0.2 0 0);
+  --sidebar-accent: oklch(0.28 0.01 260);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(0.3 0.01 260);
+  --sidebar-ring: oklch(0.6 0.15 260);
+}
+
+/* Dashboard is an information-dense report, so it intentionally uses a
+   quieter local palette than the higher-contrast operational workspaces. */
+.dashboard-minimal {
+  --background: oklch(0.995 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.28 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.44 0 0);
+  --accent: oklch(0.955 0 0);
+  --accent-foreground: oklch(0.22 0 0);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.89 0 0);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.dark .dashboard-minimal {
+  --background: oklch(0.16 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.2 0.01 260);
+  --card-foreground: oklch(0.95 0 0);
+  --secondary: oklch(0.26 0.01 260);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.24 0.01 260);
+  --muted-foreground: oklch(0.68 0 0);
+  --accent: oklch(0.28 0.01 260);
+  --accent-foreground: oklch(0.95 0 0);
+  --border: oklch(0.3 0.01 260);
+  --input: oklch(0.3 0.01 260);
+  --ring: oklch(0.6 0.15 260);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Xiaozhi follows the same flat report style as Dashboard. Keep the
+   information groups visually separated by spacing and muted backgrounds,
+   not card borders or shadows. */
+.xiaozhi-page section {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.xiaozhi-page section .border {
+  border-color: transparent !important;
+}
+.xiaozhi-page section .border-b {
+  border-bottom-color: transparent !important;
+}
+.xiaozhi-page section .shadow,
+.xiaozhi-page section .shadow-sm,
+.xiaozhi-page section .shadow-md {
+  box-shadow: none !important;
+}
+
+/* Mapping and Arm IK previously had their own slightly-heavier local
+   palettes ("operational workspace" vs. the dashboard's "report") — now
+   unified on .dashboard-minimal across all three pages per product
+   direction (one consistent look everywhere). Safety colors (danger/warning
+   states inside individual controls) remain local to the controls that need
+   them regardless of page palette. */
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Global scrollbar (synchronized across the whole app) ---- */
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* WebKit / Chromium / Edge */
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  /* transparent border + padding-box clip = inset padding around the thumb,
+     giving it that floating rounded-pill look instead of a solid bar. */
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* `.custom-scroll` is kept for explicit opt-in but now resolves to the same
+   look as the global rule; the thinner per-element variant. */
+.custom-scroll {
+  scrollbar-width: thin;
+}
+.custom-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  border-width: 2px;
+}
+
+.visual-viewport {
+  height: 100%;
+}
+
+.viewer-frame {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  overflow: hidden;
+  min-height: 0;
+  height: 100%;
+  flex: 1 1 0%;
+  display: flex;
+  flex-direction: column;
+}
+
+.viewer-frame .viewer3d {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  height: 100%;
+}
+
+.viewer3d canvas.plot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  outline: none;
+}
+
+.motor-table thead th {
+  box-shadow: none;
+}
+
+.motor-table tbody tr {
+  border: none;
+}
+
+.motor-table tbody tr:hover td {
+  background: oklch(0.96 0 0);
+}
+
+.motor-table tbody tr:hover td[class*="sticky"] {
+  background: oklch(0.96 0 0);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Drive the Radix Accordion open/close slide directly off its data-state. We do
+   NOT rely on Tailwind generating `animate-accordion-*` utilities (it doesn't in
+   this v4 setup), so the panels are animated here with plain CSS. */
+.accordion-content[data-state="open"] {
+  animation: accordion-down 0.2s ease-out;
+}
+.accordion-content[data-state="closed"] {
+  animation: accordion-up 0.2s ease-out;
+}

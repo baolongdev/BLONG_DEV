@@ -1,0 +1,100 @@
+g1_cloud_filter:
+  ros__parameters:
+    raw_cloud_topic: /utlidar/cloud_livox_mid360
+    normalized_cloud_topic: /g1/safety/livox_points
+    health_topic: /g1/safety/status
+    base_frame: base_footprint
+    sensor_frame: livox_frame
+    cloud_timeout_s: 0.25
+    required_cloud_samples: 5
+    max_clock_jitter_s: 0.10
+    min_sensor_range: 0.10
+    # Same base-frame polygon and dynamic input topic used by Nav2. Standard
+    # ROS convention: +x forward, +y left. Publish profile changes to this
+    # topic so the filter and local costmap update atomically from one message.
+    footprint_topic: /local_costmap/footprint
+    self_mask_footprint: [0.25, 0.275, -0.25, 0.275, -0.25, -0.275, 0.25, -0.275]
+    self_mask_padding_m: 0.01
+    health_rate_hz: 20.0
+
+g1_body_tf:
+  ros__parameters:
+    odom_topic: /dog_odom
+    source_parent_frame: odom
+    source_child_frame: robot_center
+    odom_frame: odom
+    base_footprint_frame: base_footprint
+    body_frame: robot_center
+    lidar_frame: livox_frame
+    required_odom_samples: 5
+    max_clock_jitter_s: 0.10
+    odom_timeout_s: 0.25
+    min_body_height: 0.40
+    max_body_height: 1.10
+    lidar_x: 0.0
+    lidar_y: 0.0
+    lidar_z: 0.47618
+    lidar_roll: 3.141592653589793
+    lidar_pitch: 0.04014257279586957
+    lidar_yaw: 0.0
+    health_topic: /g1/safety/status
+    health_rate_hz: 20.0
+
+g1_localization_adapter:
+  ros__parameters:
+    local_odom_topic: /dog_odom
+    slam_odom_topic: /unitree/slam_mapping/odom
+    slam_relocation_odom_topic: /unitree/slam_relocation/odom
+    output_odom_topic: /odom
+    local_source_parent_frame: odom
+    local_source_child_frame: robot_center
+    slam_source_parent_frame: map
+    slam_source_child_frame: livox_frame
+    map_frame: map
+    odom_frame: odom
+    base_footprint_frame: base_footprint
+    # Configuration-owned switch. Supported launch profiles do not override it.
+    publish_tf: true
+    local_buffer_size: 300
+    required_clock_samples: 3
+    max_clock_jitter_s: 0.10
+    maximum_pairing_skew_s: 0.20
+    maximum_translation_jump_m: 0.25
+    maximum_yaw_jump_rad: 0.35
+    localization_timeout_s: 3.0
+    tracking_x: 0.0
+    tracking_y: 0.0
+    tracking_z: 0.47618
+    tracking_roll: 3.141592653589793
+    tracking_pitch: 0.04014257279586957
+    tracking_yaw: 0.0
+    health_topic: /g1/safety/status
+    health_rate_hz: 20.0
+
+g1_velocity_guard:
+  ros__parameters:
+    input_topic: /cmd_vel_collision_filtered
+    output_topic: /cmd_vel_safe
+    health_topic: /g1/safety/status
+    mode: manual
+    navigation_required_components: [cloud_filter, body_tf, localization_adapter, robot_interface]
+    alignment_required_components: [cloud_filter, body_tf, robot_interface]
+    mux_state_topic: /g1/velocity_mux/state
+    mux_state_timeout_s: 0.30
+    status_timeout_s: 0.30
+    command_timeout_s: 0.25
+    max_velocity_x: 0.40
+    max_velocity_y: 0.15
+    max_velocity_yaw: 0.80
+    health_rate_hz: 20.0
+    zero_epsilon: 0.000001
+
+g1_velocity_mux:
+  ros__parameters:
+    navigation_topic: /cmd_vel_nav_smoothed
+    alignment_topic: /cmd_vel_alignment
+    output_topic: /cmd_vel_selected
+    initial_source: navigation
+    source_timeout_s: 0.25
+    switch_zero_s: 0.30
+    output_rate_hz: 30.0

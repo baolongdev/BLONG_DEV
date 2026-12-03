@@ -1,0 +1,6 @@
+builtin_interfaces/Time stamp
+string component_name
+bool ready
+uint16 reason_code
+string reason
+string geometry_contract_version

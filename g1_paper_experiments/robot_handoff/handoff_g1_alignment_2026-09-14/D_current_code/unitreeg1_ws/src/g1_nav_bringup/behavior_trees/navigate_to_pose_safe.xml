@@ -1,0 +1,22 @@
+<!-- Humble commissioning tree: replan and follow.
+     2026-08-25: added ONE recovery — BackUp. Nếu FollowPath không tiến được
+     (mặt robot kẹt sát vật cản, MPPI không tìm ra trajectory khả thi), lùi
+     lại 0.3m thay vì đứng dậm chân/abort ngay, rồi thử lại toàn bộ
+     NavigateWithReplanning (plan lại + đi bình thường) tối đa 3 lần. -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="3" name="NavigateRecovery">
+      <PipelineSequence name="NavigateWithReplanning">
+        <RateController hz="0.5">
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        </RateController>
+        <!-- Controller server has both the normal and box-alignment goal
+             checkers. Select the normal checker explicitly; with more than
+             one plugin Nav2 Humble rejects an empty goal_checker_id. -->
+        <FollowPath path="{path}" controller_id="FollowPath"
+                    goal_checker_id="goal_checker"/>
+      </PipelineSequence>
+      <BackUp backup_dist="0.3" backup_speed="0.15" time_allowance="6"/>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,149 @@
+diff --git a/Utils.py b/Utils.py
+index 283028f..e919def 100644
+--- a/Utils.py
++++ b/Utils.py
+@@ -21,7 +21,10 @@ import torchvision
+ import torch.nn as nn
+ from functools import partial
+ import pandas as pd
+-import open3d as o3d
++try:
++  import open3d as o3d
++except ImportError:
++  o3d = None
+ from uuid import uuid4
+ import cv2
+ from PIL import Image
+@@ -280,6 +283,8 @@ def normalizeRotation(pose):
+ 
+ 
+ def toOpen3dCloud(points,colors=None,normals=None):
++  if o3d is None:
++    raise RuntimeError('Open3D is not installed; this optional point-cloud utility is unavailable')
+   cloud = o3d.geometry.PointCloud()
+   cloud.points = o3d.utility.Vector3dVector(points.astype(np.float64))
+   if colors is not None:
+@@ -291,6 +296,43 @@ def toOpen3dCloud(points,colors=None,normals=None):
+   return cloud
+ 
+ 
++def voxel_downsample_points_normals(points, normals, voxel_size):
++  """Voxel-average points and normals without requiring Open3D."""
++  points = np.asarray(points, dtype=np.float64)
++  normals = np.asarray(normals, dtype=np.float64)
++  if points.ndim != 2 or points.shape[1] != 3 or len(points) == 0:
++    raise ValueError(f'points must be a non-empty Nx3 array, got {points.shape}')
++  if normals.shape != points.shape:
++    raise ValueError(f'normals must match points, got {normals.shape} vs {points.shape}')
++  if voxel_size <= 0:
++    raise ValueError(f'voxel_size must be positive, got {voxel_size}')
++
++  voxel_keys = np.floor(points / float(voxel_size)).astype(np.int64)
++  _, inverse = np.unique(voxel_keys, axis=0, return_inverse=True)
++  count = np.bincount(inverse).astype(np.float64)
++  sampled_points = np.zeros((len(count), 3), dtype=np.float64)
++  sampled_normals = np.zeros_like(sampled_points)
++  np.add.at(sampled_points, inverse, points)
++  np.add.at(sampled_normals, inverse, normals)
++  sampled_points /= count[:, None]
++  sampled_normals /= count[:, None]
++  normal_length = np.linalg.norm(sampled_normals, axis=1, keepdims=True)
++  sampled_normals /= np.maximum(normal_length, 1e-12)
++  return sampled_points.astype(np.float32), sampled_normals.astype(np.float32)
++
++
++def write_debug_point_cloud(path, points, colors=None):
++  """Write a debug PLY using trimesh; Open3D is intentionally unnecessary."""
++  points = np.asarray(points)
++  vertex_colors = None
++  if colors is not None:
++    vertex_colors = np.asarray(colors)
++    if np.issubdtype(vertex_colors.dtype, np.floating) and vertex_colors.max(initial=0) <= 1:
++      vertex_colors = vertex_colors * 255
++    vertex_colors = np.clip(vertex_colors, 0, 255).astype(np.uint8)
++  trimesh.PointCloud(vertices=points, colors=vertex_colors).export(path)
++
++
+ 
+ def make_grid_image(imgs, nrow, padding=5, pad_value=255):
+   '''
+diff --git a/check_env.py b/check_env.py
+index 231c021..3e2d72e 100755
+--- a/check_env.py
++++ b/check_env.py
+@@ -45,7 +45,6 @@ def main() -> int:
+     "pytorch3d",
+     "nvdiffrast.torch",
+     "trimesh",
+-    "open3d",
+     "cv2",
+     "warp",
+   ]
+@@ -60,7 +59,7 @@ def main() -> int:
+   build_dir = repo_root / "mycpp" / "build"
+   so_files = list(build_dir.glob("mycpp*.so"))
+   if not so_files:
+-    warnings.append(f"No mycpp extension found under {build_dir} (run bash build_all_conda.sh).")
++    warnings.append(f"No mycpp extension found under {build_dir} (build mycpp with CMake).")
+   else:
+     print(f"mycpp extension: {so_files[0].name}")
+ 
+diff --git a/estimater.py b/estimater.py
+index e147d56..036d377 100644
+--- a/estimater.py
++++ b/estimater.py
+@@ -56,12 +56,13 @@ class FoundationPose:
+     logging.info(f'self.diameter:{self.diameter}, vox_size:{self.vox_size}')
+     self.dist_bin = self.vox_size/2
+     self.angle_bin = 20  # Deg
+-    pcd = toOpen3dCloud(model_pts, normals=model_normals)
+-    pcd = pcd.voxel_down_sample(self.vox_size)
+-    self.max_xyz = np.asarray(pcd.points).max(axis=0)
+-    self.min_xyz = np.asarray(pcd.points).min(axis=0)
+-    self.pts = torch.tensor(np.asarray(pcd.points), dtype=torch.float32, device='cuda')
+-    self.normals = F.normalize(torch.tensor(np.asarray(pcd.normals), dtype=torch.float32, device='cuda'), dim=-1)
++    sampled_pts, sampled_normals = voxel_downsample_points_normals(
++      model_pts, model_normals, self.vox_size
++    )
++    self.max_xyz = sampled_pts.max(axis=0)
++    self.min_xyz = sampled_pts.min(axis=0)
++    self.pts = torch.tensor(sampled_pts, dtype=torch.float32, device='cuda')
++    self.normals = F.normalize(torch.tensor(sampled_normals, dtype=torch.float32, device='cuda'), dim=-1)
+     logging.info(f'self.pts:{self.pts.shape}')
+     self.mesh_path = None
+     self.mesh = mesh
+@@ -150,8 +151,7 @@ class FoundationPose:
+     center = (np.linalg.inv(K)@np.asarray([uc,vc,1]).reshape(3,1))*zc
+ 
+     if self.debug>=2:
+-      pcd = toOpen3dCloud(center.reshape(1,3))
+-      o3d.io.write_point_cloud(f'{self.debug_dir}/init_center.ply', pcd)
++      write_debug_point_cloud(f'{self.debug_dir}/init_center.ply', center.reshape(1,3))
+ 
+     return center.reshape(3)
+ 
+@@ -176,8 +176,7 @@ class FoundationPose:
+     if self.debug>=2:
+       xyz_map = depth2xyzmap(depth, K)
+       valid = xyz_map[...,2]>=0.001
+-      pcd = toOpen3dCloud(xyz_map[valid], rgb[valid])
+-      o3d.io.write_point_cloud(f'{self.debug_dir}/scene_raw.ply',pcd)
++      write_debug_point_cloud(f'{self.debug_dir}/scene_raw.ply', xyz_map[valid], rgb[valid])
+       cv2.imwrite(f'{self.debug_dir}/ob_mask.png', (ob_mask*255.0).clip(0,255))
+ 
+     normal_map = None
+@@ -192,8 +191,7 @@ class FoundationPose:
+       imageio.imwrite(f'{self.debug_dir}/color.png', rgb)
+       cv2.imwrite(f'{self.debug_dir}/depth.png', (depth*1000).astype(np.uint16))
+       valid = xyz_map[...,2]>=0.001
+-      pcd = toOpen3dCloud(xyz_map[valid], rgb[valid])
+-      o3d.io.write_point_cloud(f'{self.debug_dir}/scene_complete.ply',pcd)
++      write_debug_point_cloud(f'{self.debug_dir}/scene_complete.ply', xyz_map[valid], rgb[valid])
+ 
+     self.H, self.W = depth.shape[:2]
+     self.K = K
+@@ -267,4 +265,3 @@ class FoundationPose:
+     self.pose_last = pose
+     return (pose@self.get_tf_to_centered_mesh()).data.cpu().numpy().reshape(4,4)
+ 
+-

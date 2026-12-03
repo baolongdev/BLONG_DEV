@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>g1_robot_interface</name>
+  <version>0.2.0</version>
+  <description>Guarded C++ ROS 2 interface to Unitree G1 FSM, SLAM, and API-7105 velocity RPC topics.</description>
+  <maintainer email="maintainer@example.com">HeinekenRobot maintainers</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>ament_cmake_gtest</build_depend>
+  <depend>g1_nav_interfaces</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rclcpp</depend>
+  <depend>unitree_api</depend>
+  <depend>unitree_hg</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

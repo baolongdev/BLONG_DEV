@@ -1,0 +1,19 @@
+{
+  "setup_id": "CAL03",
+  "source_csv": "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL03.csv",
+  "revised_csv": "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL03_survey_v2.csv",
+  "row_count": 152,
+  "old_survey": {
+    "base_box_x_m": 0.8,
+    "base_box_y_m": 0.02,
+    "base_box_z_m": 0.825
+  },
+  "new_survey": {
+    "base_box_x_m": 0.8,
+    "base_box_y_m": 0.02,
+    "base_box_z_m": 0.83
+  },
+  "reason": "Operator independently remeasured center as X80 Y+2 Z83 cm",
+  "camera_pose_and_timestamps_unchanged": true,
+  "robot_commands": 0
+}

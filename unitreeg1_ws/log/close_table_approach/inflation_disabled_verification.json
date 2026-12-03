@@ -1,0 +1,23 @@
+{
+  "local": {
+    "samples": 9,
+    "inflated_1_253": 0,
+    "obstacles_254": 1363
+  },
+  "global": {
+    "samples": 4,
+    "inflated_1_253": 0,
+    "obstacles_254": 2678
+  },
+  "planning_only": {
+    "status": 4,
+    "points": 25,
+    "elapsed_s": 0.009
+  },
+  "control": {
+    "ready": true,
+    "armed": true,
+    "bridge_state": "stopped",
+    "fault": ""
+  }
+}

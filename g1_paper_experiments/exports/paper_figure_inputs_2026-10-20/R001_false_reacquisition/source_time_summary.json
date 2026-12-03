@@ -1,0 +1,255 @@
+{
+  "trial_id": "pilot_recovery_001",
+  "source_bag": "/home/unitree/ACLAB_DEV/BLONG_DEV/experiment_data_g1_2026-09-25/pilot_recovery_001_2026-09-25",
+  "pairing_method": "nearest RGB source timestamp; no interpolation",
+  "phase_assignment": "RGB source timestamp relative to first DDS phase marker",
+  "event_starts_ns": {
+    "baseline_unoccluded": 1790334319849060444,
+    "strong_occlusion": 1790334334340604782,
+    "recovery_unoccluded": 1790334360204226000
+  },
+  "max_source_skew_ms": 33.0,
+  "foundationpose_pose_valid_messages": 138,
+  "reference_valid_messages": 381,
+  "paired_samples": 133,
+  "rejected": {
+    "source_skew_over_limit": 5
+  },
+  "exact_same_source_samples": 133,
+  "record_pair_gap_ms": {
+    "n": 133,
+    "mean": 604.1847988571429,
+    "median": 476.855298,
+    "p95": 611.8392043999999,
+    "min": 319.986721,
+    "max": 8878.672876
+  },
+  "fp_record_minus_source_ms": {
+    "n": 133,
+    "mean": 718.7129909097744,
+    "median": 592.176476,
+    "p95": 730.2815636,
+    "min": 436.049448,
+    "max": 8998.575696
+  },
+  "reference_record_minus_source_ms": {
+    "n": 133,
+    "mean": 114.5281920526316,
+    "median": 112.707487,
+    "p95": 127.8012418,
+    "min": 101.530877,
+    "max": 134.93879
+  },
+  "phases": {
+    "baseline": {
+      "paired_samples": 104,
+      "translation_error_mm": {
+        "n": 104,
+        "mean": 9.351656576458707,
+        "median": 8.938486573378702,
+        "p95": 9.82885180892746,
+        "min": 8.262091981823648,
+        "max": 18.232728411534673
+      },
+      "rotation_error_raw_deg": {
+        "n": 104,
+        "mean": 0.9730985596222604,
+        "median": 0.9555315057521048,
+        "p95": 1.1239516334886293,
+        "min": 0.7109976198421181,
+        "max": 1.6175006601721194
+      },
+      "rotation_error_box_symmetry_deg": {
+        "n": 104,
+        "mean": 0.9730985596222604,
+        "median": 0.9555315057521048,
+        "p95": 1.1239516334886293,
+        "min": 0.7109976198421181,
+        "max": 1.6175006601721194
+      },
+      "last_status_valid_at_pose_record": {
+        "n": 104,
+        "translation_error_mm": {
+          "n": 104,
+          "mean": 9.351656576458707,
+          "median": 8.938486573378702,
+          "p95": 9.82885180892746,
+          "min": 8.262091981823648,
+          "max": 18.232728411534673
+        },
+        "rotation_error_raw_deg": {
+          "n": 104,
+          "mean": 0.9730985596222604,
+          "median": 0.9555315057521048,
+          "p95": 1.1239516334886293,
+          "min": 0.7109976198421181,
+          "max": 1.6175006601721194
+        },
+        "status_age_ms": {
+          "n": 104,
+          "mean": 276.259351375,
+          "median": 302.565272,
+          "p95": 506.52628384999997,
+          "min": 0.029825,
+          "max": 509.659482
+        }
+      },
+      "yolo_cad_iou": {
+        "n": 104,
+        "mean": 0.854871812716831,
+        "median": 0.8715282086037393,
+        "p95": 0.8773307946672833,
+        "min": 0.37873127814823865,
+        "max": 0.8796886556545628
+      }
+    },
+    "recovery": {
+      "paired_samples": 27,
+      "translation_error_mm": {
+        "n": 27,
+        "mean": 81.22045637141481,
+        "median": 81.60574086421992,
+        "p95": 82.89735613441985,
+        "min": 79.13392582133157,
+        "max": 84.0127255203348
+      },
+      "rotation_error_raw_deg": {
+        "n": 27,
+        "mean": 179.44166336500604,
+        "median": 179.44959272217073,
+        "p95": 179.64103062251033,
+        "min": 179.1891180028906,
+        "max": 179.68244566943466
+      },
+      "rotation_error_box_symmetry_deg": {
+        "n": 27,
+        "mean": 88.3998655525089,
+        "median": 88.41233190669159,
+        "p95": 88.79097305353751,
+        "min": 87.93142505202657,
+        "max": 88.96803553521569
+      },
+      "last_status_valid_at_pose_record": {
+        "n": 26,
+        "translation_error_mm": {
+          "n": 26,
+          "mean": 81.17913763521527,
+          "median": 81.4183967677395,
+          "p95": 82.93253580521666,
+          "min": 79.13392582133157,
+          "max": 84.0127255203348
+        },
+        "rotation_error_raw_deg": {
+          "n": 26,
+          "mean": 179.43628882608013,
+          "median": 179.4481736054758,
+          "p95": 179.6388333084187,
+          "min": 179.1891180028906,
+          "max": 179.68244566943466
+        },
+        "status_age_ms": {
+          "n": 26,
+          "mean": 280.5588346538462,
+          "median": 302.8241615,
+          "p95": 507.41030725,
+          "min": 0.024385,
+          "max": 515.034973
+        }
+      },
+      "yolo_cad_iou": {
+        "n": 27,
+        "mean": 0.5882508720083568,
+        "median": 0.5877381080018584,
+        "p95": 0.5937605608915143,
+        "min": 0.5800618265639798,
+        "max": 0.5955180671217699
+      }
+    },
+    "strong_occlusion": {
+      "paired_samples": 2,
+      "translation_error_mm": {
+        "n": 2,
+        "mean": 89.19792717976074,
+        "median": 89.19792717976074,
+        "p95": 104.48650746834566,
+        "min": 72.21061574799973,
+        "max": 106.18523861152177
+      },
+      "rotation_error_raw_deg": {
+        "n": 2,
+        "mean": 90.49134174268669,
+        "median": 90.49134174268669,
+        "p95": 169.45159254715108,
+        "min": 2.757729737726244,
+        "max": 178.22495374764713
+      },
+      "rotation_error_box_symmetry_deg": {
+        "n": 2,
+        "mean": 44.25630970606481,
+        "median": 44.25630970606481,
+        "p95": 81.60503167756953,
+        "min": 2.757729737726244,
+        "max": 85.75488967440339
+      },
+      "last_status_valid_at_pose_record": {
+        "n": 0,
+        "translation_error_mm": null,
+        "rotation_error_raw_deg": null,
+        "status_age_ms": null
+      },
+      "yolo_cad_iou": {
+        "n": 2,
+        "mean": 0.2528287311115747,
+        "median": 0.2528287311115747,
+        "p95": 0.25474462948509513,
+        "min": 0.25069995514099647,
+        "max": 0.254957507082153
+      }
+    }
+  },
+  "reference_reason_counts": {
+    "OK": 381,
+    "TAG_NOT_FOUND": 24
+  },
+  "limitation": "AprilTag and FoundationPose share the same RealSense; the reference is not independent-sensor ground truth. Frame samples within one trial are correlated.",
+  "status_pose_valid_counts": {
+    "True": 78,
+    "False": 58
+  },
+  "status_tracking_state_counts": {
+    "tracking": 78,
+    "degraded": 4,
+    "reacquiring": 54
+  },
+  "status_by_phase": {
+    "baseline": {
+      "n": 63,
+      "pose_valid_counts": {
+        "True": 62,
+        "False": 1
+      },
+      "invalid_duration_s_from_status_intervals": 0.508126318
+    },
+    "recovery": {
+      "n": 22,
+      "pose_valid_counts": {
+        "False": 7,
+        "True": 15
+      },
+      "invalid_duration_s_from_status_intervals": 3.5344402679999996
+    },
+    "strong_occlusion": {
+      "n": 51,
+      "pose_valid_counts": {
+        "False": 50,
+        "True": 1
+      },
+      "invalid_duration_s_from_status_intervals": 25.237330096000004
+    }
+  },
+  "status_recovery_latency_after_marker_s": {
+    "first_valid": 3.238430083,
+    "first_three_consecutive_valid_start": 4.254876134,
+    "caveat": "Marker follows chat confirmation; not hardware-synchronized to physical removal."
+  }
+}

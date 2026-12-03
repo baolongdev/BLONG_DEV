@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+#
+# Chặn commit trực tiếp vào nhánh được bảo vệ (main, develop).
+# Kích hoạt: chạy `make setup-hooks` (đặt core.hooksPath=.githooks).
+#
+PROTECTED="main develop"
+
+branch="$(git symbolic-ref --short HEAD 2>/dev/null || echo '')"
+
+for p in $PROTECTED; do
+  if [ "$branch" = "$p" ]; then
+    cat >&2 <<EOF
+
+  ✋ KHÔNG commit trực tiếp vào nhánh '$branch'.
+
+  Hãy tạo nhánh tính năng rồi commit ở đó:
+
+      git checkout -b feature/<ten-tinh-nang>
+      git commit ...
+
+  Sau đó mở Pull Request vào 'develop'.
+  (Bỏ qua khẩn cấp — không khuyến khích: git commit --no-verify)
+
+EOF
+    exit 1
+  fi
+done
+
+exit 0

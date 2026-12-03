@@ -1,0 +1,5 @@
+<library path="g1_nav_collision">
+  <class type="mppi::critics::FootprintSafetyCritic" base_class_type="mppi::critics::CriticFunction">
+    <description>Checks every sampled pose against occupied grid cells, including free-center poses.</description>
+  </class>
+</library>

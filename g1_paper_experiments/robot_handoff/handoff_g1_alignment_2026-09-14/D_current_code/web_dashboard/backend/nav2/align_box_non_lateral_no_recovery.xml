@@ -1,0 +1,17 @@
+<!-- Alignment-only tree for forward/backward and yaw corrections.
+
+     GridBased uses the robot's differential lattice, including in-place
+     rotation primitives. There is deliberately no RecoveryNode or BackUp;
+     box_alignment.py remeasures FoundationPose before every retry.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="AlignBoxNonLateralWithReplanning">
+      <RateController hz="0.5">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath"
+                  goal_checker_id="alignment_goal_checker"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

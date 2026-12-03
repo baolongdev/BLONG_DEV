@@ -1,0 +1,9 @@
+{
+  "topic": "/camera/aligned/color/image_raw",
+  "source_timestamp_ns": 1792586236501539317,
+  "host_receive_time_ns": 1792586236628174133,
+  "frame_id": "camera_color_optical_frame",
+  "encoding": "bgr8",
+  "width": 640,
+  "height": 480
+}

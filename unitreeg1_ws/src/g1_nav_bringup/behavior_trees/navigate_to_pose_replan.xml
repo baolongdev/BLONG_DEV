@@ -1,0 +1,20 @@
+<!-- Retain the goal through transient planning/control failures. FollowPath
+     stops on failure; wait without commanding motion before recomputing from
+     the current pose. Bound retries so a persistent obstruction reports failure.
+     No backup, spin, or obstacle clearing is requested by this tree. -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode name="ReplanAfterTransientFailure" number_of_retries="3">
+      <PipelineSequence name="NavigateWithReplanning">
+        <RateController hz="0.5">
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        </RateController>
+        <FollowPath path="{path}" controller_id="FollowPath"
+                    goal_checker_id="goal_checker"/>
+      </PipelineSequence>
+      <Delay delay_msec="1000">
+        <AlwaysSuccess/>
+      </Delay>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

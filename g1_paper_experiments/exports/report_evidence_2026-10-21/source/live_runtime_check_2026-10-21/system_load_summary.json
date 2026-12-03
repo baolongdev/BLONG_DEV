@@ -1,0 +1,40 @@
+{
+  "capture_kind": "whole-system tegrastats while FoundationPose was running; not per-process attribution",
+  "sample_count": 11,
+  "cpu_avg_pct": {
+    "n": 11,
+    "mean": 60.39772727272727,
+    "median": 60.125,
+    "p95_nearest_rank": 76.875,
+    "min": 47.25,
+    "max": 76.875
+  },
+  "gpu_gr3d_pct": {
+    "n": 11,
+    "mean": 16.272727272727273,
+    "median": 14,
+    "p95_nearest_rank": 38,
+    "min": 0,
+    "max": 38
+  },
+  "gpu_gr3d2_pct": {
+    "n": 11,
+    "mean": 20.545454545454547,
+    "median": 19,
+    "p95_nearest_rank": 49,
+    "min": 0,
+    "max": 49
+  },
+  "ram_used_mb": {
+    "n": 11,
+    "mean": 9707.272727272728,
+    "median": 9655,
+    "p95_nearest_rank": 10076,
+    "min": 9595,
+    "max": 10076
+  },
+  "notes": [
+    "Short approximately 1 Hz sample during a single stationary perception session.",
+    "FoundationPose detector diagnostic selected device=0; nvidia-smi is unavailable on this Jetson-style host, so tegrastats is used."
+  ]
+}

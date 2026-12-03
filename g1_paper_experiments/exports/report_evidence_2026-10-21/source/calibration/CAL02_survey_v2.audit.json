@@ -1,0 +1,19 @@
+{
+  "setup_id": "CAL02",
+  "source_csv": "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL02_retry.csv",
+  "revised_csv": "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL02_survey_v2.csv",
+  "row_count": 150,
+  "old_survey": {
+    "base_box_x_m": 0.75,
+    "base_box_y_m": 0.02,
+    "base_box_z_m": 0.82
+  },
+  "new_survey": {
+    "base_box_x_m": 0.75,
+    "base_box_y_m": 0.02,
+    "base_box_z_m": 0.825
+  },
+  "reason": "Operator remeasured center height from floor as 82.5 cm",
+  "camera_pose_and_timestamps_unchanged": true,
+  "robot_commands": 0
+}

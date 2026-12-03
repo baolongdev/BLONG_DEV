@@ -1,0 +1,1335 @@
+{
+  "captured_at_utc": "2026-10-21T07:17:18.388862+00:00",
+  "pose_message_count": 13,
+  "status_message_count": 10,
+  "pose_samples": [
+    {
+      "receive_epoch_s": 1792567036.5087206,
+      "payload": {
+        "timestamp": 1792567036.4069169,
+        "frame_id": "camera_color_optical_frame",
+        "transform": "camera_T_object",
+        "valid": true,
+        "matrix": [
+          [
+            -0.998940945,
+            0.0446148776,
+            -0.011186379,
+            0.117484882
+          ],
+          [
+            0.0375188999,
+            0.649690866,
+            -0.759271026,
+            -0.169926092
+          ],
+          [
+            -0.0266069733,
+            -0.758886099,
+            -0.650677681,
+            0.707890809
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "diagnostic": {
+          "timestamp": 1792567036.4069169,
+          "state": "tracking",
+          "tracking_state": "tracking",
+          "state_since": 1792566964.8881369,
+          "state_reason": "registration accepted",
+          "pose_valid": true,
+          "pose_age_ms": 0.0,
+          "health_fail_count": 0,
+          "health_recover_count": 151,
+          "projected_visible_fraction": 1.0,
+          "projected_area_px": 71433,
+          "projected_depth_coverage": 0.9917545112203043,
+          "translation_speed_mps": 0.0005859418907477401,
+          "rotation_speed_degps": 0.6240511908818355,
+          "last_yolo_timestamp": 1792567035.974927,
+          "last_yolo_result": "detected",
+          "yolo_miss_count": 0,
+          "yolo_mask_age_ms": 0.0,
+          "yolo_confidence": 0.9627180099487305,
+          "yolo_cad_iou": 0.9634057422718706,
+          "reacquire_candidate_count": 0,
+          "registration_attempts": 2,
+          "registration_rejection_reason": "",
+          "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+          "yolo_bbox_norm": [
+            0.3875,
+            0.0063,
+            0.9609,
+            0.4625
+          ],
+          "yolo_contour_norm": [
+            [
+              0.9578,
+              0.1688
+            ],
+            [
+              0.8422,
+              0.0083
+            ],
+            [
+              0.8031,
+              0.0063
+            ],
+            [
+              0.7859,
+              0.0167
+            ],
+            [
+              0.6984,
+              0.0063
+            ],
+            [
+              0.7016,
+              0.0146
+            ],
+            [
+              0.6922,
+              0.0187
+            ],
+            [
+              0.6922,
+              0.0063
+            ],
+            [
+              0.6781,
+              0.0063
+            ],
+            [
+              0.6703,
+              0.0208
+            ],
+            [
+              0.6109,
+              0.0083
+            ],
+            [
+              0.5766,
+              0.0187
+            ],
+            [
+              0.5625,
+              0.0125
+            ],
+            [
+              0.5516,
+              0.0229
+            ],
+            [
+              0.3969,
+              0.025
+            ],
+            [
+              0.3875,
+              0.1187
+            ],
+            [
+              0.3937,
+              0.2917
+            ],
+            [
+              0.3875,
+              0.3646
+            ],
+            [
+              0.4094,
+              0.4604
+            ],
+            [
+              0.8781,
+              0.4479
+            ],
+            [
+              0.9203,
+              0.3438
+            ]
+          ],
+          "pipeline_fps": 2.5847376574183913,
+          "cycle_compute_ms": 434.26860199997463,
+          "yolo_inference_ms": 71.42609800007449,
+          "track_inference_ms": 347.6330370001506,
+          "position_m": [
+            0.11748488247394562,
+            -0.16992609202861786,
+            0.7078908085823059
+          ],
+          "rgb_source_frame_id": 1792567035861700698,
+          "depth_source_frame_id": 1792567035861700698
+        }
+      }
+    },
+    {
+      "receive_epoch_s": 1792567036.9128592,
+      "payload": {
+        "timestamp": 1792567036.8295069,
+        "frame_id": "camera_color_optical_frame",
+        "transform": "camera_T_object",
+        "valid": true,
+        "matrix": [
+          [
+            -0.999010861,
+            0.0424654372,
+            -0.0131380204,
+            0.117820077
+          ],
+          [
+            0.037669383,
+            0.651861668,
+            -0.757400513,
+            -0.169762522
+          ],
+          [
+            -0.0235990491,
+            -0.757145822,
+            -0.652817607,
+            0.707859814
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "diagnostic": {
+          "timestamp": 1792567036.8295069,
+          "state": "tracking",
+          "tracking_state": "tracking",
+          "state_since": 1792566964.8881369,
+          "state_reason": "registration accepted",
+          "pose_valid": true,
+          "pose_age_ms": 0.0,
+          "health_fail_count": 0,
+          "health_recover_count": 152,
+          "projected_visible_fraction": 1.0,
+          "projected_area_px": 71595,
+          "projected_depth_coverage": 0.9913122424750331,
+          "translation_speed_mps": 0.0008570836607210312,
+          "rotation_speed_degps": 0.6211638833984874,
+          "last_yolo_timestamp": 1792567036.4115956,
+          "last_yolo_result": "detected",
+          "yolo_miss_count": 0,
+          "yolo_mask_age_ms": 0.0,
+          "yolo_confidence": 0.9635759592056274,
+          "yolo_cad_iou": 0.9643726366448951,
+          "reacquire_candidate_count": 0,
+          "registration_attempts": 2,
+          "registration_rejection_reason": "",
+          "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+          "yolo_bbox_norm": [
+            0.3875,
+            0.0083,
+            0.9578,
+            0.4625
+          ],
+          "yolo_contour_norm": [
+            [
+              0.9563,
+              0.1688
+            ],
+            [
+              0.9031,
+              0.0896
+            ],
+            [
+              0.8562,
+              0.0375
+            ],
+            [
+              0.8438,
+              0.0083
+            ],
+            [
+              0.6719,
+              0.0083
+            ],
+            [
+              0.6797,
+              0.0104
+            ],
+            [
+              0.6672,
+              0.0125
+            ],
+            [
+              0.6625,
+              0.0208
+            ],
+            [
+              0.6484,
+              0.0104
+            ],
+            [
+              0.6453,
+              0.0167
+            ],
+            [
+              0.6281,
+              0.0104
+            ],
+            [
+              0.5969,
+              0.0187
+            ],
+            [
+              0.5625,
+              0.0125
+            ],
+            [
+              0.5641,
+              0.0208
+            ],
+            [
+              0.5469,
+              0.0229
+            ],
+            [
+              0.5359,
+              0.0167
+            ],
+            [
+              0.5016,
+              0.0229
+            ],
+            [
+              0.4688,
+              0.0187
+            ],
+            [
+              0.4547,
+              0.0271
+            ],
+            [
+              0.4422,
+              0.0187
+            ],
+            [
+              0.4625,
+              0.0167
+            ],
+            [
+              0.3969,
+              0.0229
+            ],
+            [
+              0.3875,
+              0.1208
+            ],
+            [
+              0.3875,
+              0.2292
+            ],
+            [
+              0.3937,
+              0.2917
+            ],
+            [
+              0.3906,
+              0.3729
+            ],
+            [
+              0.3984,
+              0.3854
+            ],
+            [
+              0.4078,
+              0.4604
+            ],
+            [
+              0.7172,
+              0.4562
+            ],
+            [
+              0.7844,
+              0.4458
+            ],
+            [
+              0.8781,
+              0.4479
+            ],
+            [
+              0.8938,
+              0.4229
+            ],
+            [
+              0.9016,
+              0.3875
+            ],
+            [
+              0.9203,
+              0.3438
+            ]
+          ],
+          "pipeline_fps": 2.540537846112244,
+          "cycle_compute_ms": 420.5280040000616,
+          "yolo_inference_ms": 68.87553800015667,
+          "track_inference_ms": 321.9551180000053,
+          "position_m": [
+            0.11782007664442062,
+            -0.169762521982193,
+            0.7078598141670227
+          ],
+          "rgb_source_frame_id": 1792567036273756843,
+          "depth_source_frame_id": 1792567036273756843
+        }
+      }
+    },
+    {
+      "receive_epoch_s": 1792567037.317041,
+      "payload": {
+        "timestamp": 1792567037.2356014,
+        "frame_id": "camera_color_optical_frame",
+        "transform": "camera_T_object",
+        "valid": true,
+        "matrix": [
+          [
+            -0.99908942,
+            0.0406895615,
+            -0.0127746258,
+            0.118071206
+          ],
+          [
+            0.0361279249,
+            0.648325741,
+            -0.760504246,
+            -0.169833884
+          ],
+          [
+            -0.0226623397,
+            -0.760272861,
+            -0.64920646,
+            0.708190024
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "diagnostic": {
+          "timestamp": 1792567037.2356014,
+          "state": "tracking",
+          "tracking_state": "tracking",
+          "state_since": 1792566964.8881369,
+          "state_reason": "registration accepted",
+          "pose_valid": true,
+          "pose_age_ms": 0.0,
+          "health_fail_count": 0,
+          "health_recover_count": 153,
+          "projected_visible_fraction": 1.0,
+          "projected_area_px": 71603,
+          "projected_depth_coverage": 0.992248928117537,
+          "translation_speed_mps": 0.0009550719104337814,
+          "rotation_speed_degps": 0.729269854615291,
+          "last_yolo_timestamp": 1792567036.8523448,
+          "last_yolo_result": "detected",
+          "yolo_miss_count": 0,
+          "yolo_mask_age_ms": 0.0,
+          "yolo_confidence": 0.9638475179672241,
+          "yolo_cad_iou": 0.9641576568531824,
+          "reacquire_candidate_count": 0,
+          "registration_attempts": 2,
+          "registration_rejection_reason": "",
+          "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+          "yolo_bbox_norm": [
+            0.3875,
+            0.0083,
+            0.9594,
+            0.4625
+          ],
+          "yolo_contour_norm": [
+            [
+              0.3969,
+              0.025
+            ],
+            [
+              0.3875,
+              0.1167
+            ],
+            [
+              0.3875,
+              0.2333
+            ],
+            [
+              0.3937,
+              0.2917
+            ],
+            [
+              0.3906,
+              0.3708
+            ],
+            [
+              0.4094,
+              0.4604
+            ],
+            [
+              0.8781,
+              0.4479
+            ],
+            [
+              0.8906,
+              0.4292
+            ],
+            [
+              0.9203,
+              0.3417
+            ],
+            [
+              0.9281,
+              0.2833
+            ],
+            [
+              0.9578,
+              0.1729
+            ],
+            [
+              0.9031,
+              0.0896
+            ],
+            [
+              0.8922,
+              0.0917
+            ],
+            [
+              0.8969,
+              0.0833
+            ],
+            [
+              0.8484,
+              0.025
+            ],
+            [
+              0.8438,
+              0.0083
+            ],
+            [
+              0.6672,
+              0.0083
+            ],
+            [
+              0.6719,
+              0.0104
+            ],
+            [
+              0.6672,
+              0.0167
+            ],
+            [
+              0.6203,
+              0.0083
+            ],
+            [
+              0.5656,
+              0.0167
+            ],
+            [
+              0.5578,
+              0.0083
+            ],
+            [
+              0.5859,
+              0.0083
+            ],
+            [
+              0.5094,
+              0.0146
+            ],
+            [
+              0.5469,
+              0.0125
+            ],
+            [
+              0.5516,
+              0.0187
+            ],
+            [
+              0.5422,
+              0.0229
+            ],
+            [
+              0.4688,
+              0.0187
+            ],
+            [
+              0.4531,
+              0.0271
+            ],
+            [
+              0.4484,
+              0.0167
+            ],
+            [
+              0.4625,
+              0.0167
+            ]
+          ],
+          "pipeline_fps": 2.4997864418962035,
+          "cycle_compute_ms": 403.3274800001436,
+          "yolo_inference_ms": 100.11938800016651,
+          "track_inference_ms": 230.7869930000379,
+          "position_m": [
+            0.11807120591402054,
+            -0.16983388364315033,
+            0.7081900238990784
+          ],
+          "rgb_source_frame_id": 1792567036696538151,
+          "depth_source_frame_id": 1792567036696538151
+        }
+      }
+    },
+    {
+      "receive_epoch_s": 1792567037.7215006,
+      "payload": {
+        "timestamp": 1792567037.6549642,
+        "frame_id": "camera_color_optical_frame",
+        "transform": "camera_T_object",
+        "valid": true,
+        "matrix": [
+          [
+            -0.998788953,
+            0.0480700806,
+            -0.0104039498,
+            0.118192159
+          ],
+          [
+            0.0392255299,
+            0.6509431,
+            -0.758111238,
+            -0.170330137
+          ],
+          [
+            -0.0296699721,
+            -0.757600904,
+            -0.652041495,
+            0.70749861
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "diagnostic": {
+          "timestamp": 1792567037.6549642,
+          "state": "tracking",
+          "tracking_state": "tracking",
+          "state_since": 1792566964.8881369,
+          "state_reason": "registration accepted",
+          "pose_valid": true,
+          "pose_age_ms": 0.0,
+          "health_fail_count": 0,
+          "health_recover_count": 154,
+          "projected_visible_fraction": 1.0,
+          "projected_area_px": 71587,
+          "projected_depth_coverage": 0.9909201391314065,
+          "translation_speed_mps": 0.00221287904697107,
+          "rotation_speed_degps": 1.3122399802499431,
+          "last_yolo_timestamp": 1792567037.2408078,
+          "last_yolo_result": "detected",
+          "yolo_miss_count": 0,
+          "yolo_mask_age_ms": 0.0,
+          "yolo_confidence": 0.9636392593383789,
+          "yolo_cad_iou": 0.9632478162940175,
+          "reacquire_candidate_count": 0,
+          "registration_attempts": 2,
+          "registration_rejection_reason": "",
+          "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+          "yolo_bbox_norm": [
+            0.3875,
+            0.0083,
+            0.9578,
+            0.4625
+          ],
+          "yolo_contour_norm": [
+            [
+              0.3969,
+              0.0229
+            ],
+            [
+              0.3875,
+              0.1208
+            ],
+            [
+              0.3875,
+              0.2313
+            ],
+            [
+              0.3937,
+              0.2917
+            ],
+            [
+              0.3875,
+              0.3646
+            ],
+            [
+              0.3984,
+              0.3896
+            ],
+            [
+              0.4016,
+              0.4396
+            ],
+            [
+              0.4094,
+              0.4604
+            ],
+            [
+              0.6734,
+              0.4583
+            ],
+            [
+              0.8,
+              0.4458
+            ],
+            [
+              0.8781,
+              0.4479
+            ],
+            [
+              0.8859,
+              0.4396
+            ],
+            [
+              0.9203,
+              0.3417
+            ],
+            [
+              0.9187,
+              0.3292
+            ],
+            [
+              0.9563,
+              0.175
+            ],
+            [
+              0.9266,
+              0.1208
+            ],
+            [
+              0.8906,
+              0.0813
+            ],
+            [
+              0.8422,
+              0.0083
+            ],
+            [
+              0.6687,
+              0.0083
+            ],
+            [
+              0.6625,
+              0.0208
+            ],
+            [
+              0.625,
+              0.0083
+            ],
+            [
+              0.5969,
+              0.0167
+            ],
+            [
+              0.5625,
+              0.0125
+            ],
+            [
+              0.5859,
+              0.0083
+            ],
+            [
+              0.5375,
+              0.0083
+            ],
+            [
+              0.5266,
+              0.0146
+            ],
+            [
+              0.5656,
+              0.0146
+            ],
+            [
+              0.5656,
+              0.0208
+            ],
+            [
+              0.5359,
+              0.0167
+            ],
+            [
+              0.4688,
+              0.0187
+            ],
+            [
+              0.4547,
+              0.0271
+            ],
+            [
+              0.4437,
+              0.0187
+            ],
+            [
+              0.4625,
+              0.0167
+            ]
+          ],
+          "pipeline_fps": 2.510955432907274,
+          "cycle_compute_ms": 416.8935130001046,
+          "yolo_inference_ms": 69.97057399985351,
+          "track_inference_ms": 308.5803849999138,
+          "position_m": [
+            0.118192158639431,
+            -0.17033013701438904,
+            0.7074986100196838
+          ],
+          "rgb_source_frame_id": 1792567037123517803,
+          "depth_source_frame_id": 1792567037123517803
+        }
+      }
+    },
+    {
+      "receive_epoch_s": 1792567038.1267197,
+      "payload": {
+        "timestamp": 1792567038.033284,
+        "frame_id": "camera_color_optical_frame",
+        "transform": "camera_T_object",
+        "valid": true,
+        "matrix": [
+          [
+            -0.999116063,
+            0.040322803,
+            -0.0118131805,
+            0.118082784
+          ],
+          [
+            0.035213124,
+            0.650159419,
+            -0.758980215,
+            -0.170089245
+          ],
+          [
+            -0.0229236335,
+            -0.758724988,
+            -0.651005626,
+            0.708108544
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "diagnostic": {
+          "timestamp": 1792567038.033284,
+          "state": "tracking",
+          "tracking_state": "tracking",
+          "state_since": 1792566964.8881369,
+          "state_reason": "registration accepted",
+          "pose_valid": true,
+          "pose_age_ms": 0.0,
+          "health_fail_count": 0,
+          "health_recover_count": 155,
+          "projected_visible_fraction": 1.0,
+          "projected_area_px": 71603,
+          "projected_depth_coverage": 0.9917461558873232,
+          "translation_speed_mps": 0.0015884759534859816,
+          "rotation_speed_degps": 1.142218280323716,
+          "last_yolo_timestamp": 1792567037.6593473,
+          "last_yolo_result": "detected",
+          "yolo_miss_count": 0,
+          "yolo_mask_age_ms": 0.0,
+          "yolo_confidence": 0.963782548904419,
+          "yolo_cad_iou": 0.9636528476057035,
+          "reacquire_candidate_count": 0,
+          "registration_attempts": 2,
+          "registration_rejection_reason": "",
+          "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+          "yolo_bbox_norm": [
+            0.3875,
+            0.0063,
+            0.9578,
+            0.4625
+          ],
+          "yolo_contour_norm": [
+            [
+              0.9547,
+              0.1667
+            ],
+            [
+              0.8422,
+              0.0083
+            ],
+            [
+              0.6687,
+              0.0063
+            ],
+            [
+              0.6734,
+              0.0104
+            ],
+            [
+              0.6625,
+              0.0208
+            ],
+            [
+              0.6375,
+              0.0104
+            ],
+            [
+              0.5938,
+              0.0167
+            ],
+            [
+              0.5922,
+              0.0083
+            ],
+            [
+              0.5609,
+              0.0229
+            ],
+            [
+              0.5391,
+              0.0229
+            ],
+            [
+              0.5359,
+              0.0167
+            ],
+            [
+              0.5016,
+              0.0229
+            ],
+            [
+              0.4688,
+              0.0187
+            ],
+            [
+              0.4531,
+              0.0271
+            ],
+            [
+              0.4328,
+              0.0167
+            ],
+            [
+              0.4625,
+              0.0167
+            ],
+            [
+              0.4,
+              0.0229
+            ],
+            [
+              0.3906,
+              0.0667
+            ],
+            [
+              0.3875,
+              0.2313
+            ],
+            [
+              0.3937,
+              0.2917
+            ],
+            [
+              0.3906,
+              0.3708
+            ],
+            [
+              0.3984,
+              0.3896
+            ],
+            [
+              0.4047,
+              0.4521
+            ],
+            [
+              0.4094,
+              0.4604
+            ],
+            [
+              0.7203,
+              0.4562
+            ],
+            [
+              0.7859,
+              0.4458
+            ],
+            [
+              0.875,
+              0.4479
+            ],
+            [
+              0.8922,
+              0.425
+            ],
+            [
+              0.9219,
+              0.3375
+            ],
+            [
+              0.9313,
+              0.275
+            ],
+            [
+              0.9563,
+              0.1812
+            ]
+          ],
+          "pipeline_fps": 2.4927013890007146,
+          "cycle_compute_ms": 376.260726000055,
+          "yolo_inference_ms": 57.36661199989612,
+          "track_inference_ms": 282.4567909999587,
+          "position_m": [
+            0.11808278411626816,
+            -0.1700892448425293,
+            0.7081085443496704
+          ],
+          "rgb_source_frame_id": 1792567037539198486,
+          "depth_source_frame_id": 1792567037539198486
+        }
+      }
+    }
+  ],
+  "status_samples": [
+    {
+      "receive_epoch_s": 1792567036.0051043,
+      "payload": {
+        "timestamp": 1792567036.0036404,
+        "model_state": "warm",
+        "session_state": "tracking",
+        "worker_pid": 2388,
+        "desired_loaded": true,
+        "pending_start": false,
+        "pose_valid": true,
+        "last_command_id": "cli-1792567004074662008",
+        "last_error": "",
+        "yolo_confidence": 0.9627591371536255,
+        "yolo_cad_iou": 0.9652341068241109,
+        "last_yolo_result": "detected",
+        "yolo_miss_count": 0,
+        "tracking_state": "tracking",
+        "state_reason": "registration accepted",
+        "pose_age_ms": 0.0,
+        "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+        "interface": "eth0"
+      }
+    },
+    {
+      "receive_epoch_s": 1792567036.5091672,
+      "payload": {
+        "timestamp": 1792567036.5083582,
+        "model_state": "warm",
+        "session_state": "tracking",
+        "worker_pid": 2388,
+        "desired_loaded": true,
+        "pending_start": false,
+        "pose_valid": true,
+        "last_command_id": "cli-1792567004074662008",
+        "last_error": "",
+        "yolo_confidence": 0.9627180099487305,
+        "yolo_cad_iou": 0.9634057422718706,
+        "last_yolo_result": "detected",
+        "yolo_miss_count": 0,
+        "tracking_state": "tracking",
+        "state_reason": "registration accepted",
+        "pose_age_ms": 0.0,
+        "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+        "interface": "eth0"
+      }
+    },
+    {
+      "receive_epoch_s": 1792567037.0141466,
+      "payload": {
+        "timestamp": 1792567037.0131767,
+        "model_state": "warm",
+        "session_state": "tracking",
+        "worker_pid": 2388,
+        "desired_loaded": true,
+        "pending_start": false,
+        "pose_valid": true,
+        "last_command_id": "cli-1792567004074662008",
+        "last_error": "",
+        "yolo_confidence": 0.9635759592056274,
+        "yolo_cad_iou": 0.9643726366448951,
+        "last_yolo_result": "detected",
+        "yolo_miss_count": 0,
+        "tracking_state": "tracking",
+        "state_reason": "registration accepted",
+        "pose_age_ms": 0.0,
+        "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+        "interface": "eth0"
+      }
+    },
+    {
+      "receive_epoch_s": 1792567037.5191445,
+      "payload": {
+        "timestamp": 1792567037.518273,
+        "model_state": "warm",
+        "session_state": "tracking",
+        "worker_pid": 2388,
+        "desired_loaded": true,
+        "pending_start": false,
+        "pose_valid": true,
+        "last_command_id": "cli-1792567004074662008",
+        "last_error": "",
+        "yolo_confidence": 0.9638475179672241,
+        "yolo_cad_iou": 0.9641576568531824,
+        "last_yolo_result": "detected",
+        "yolo_miss_count": 0,
+        "tracking_state": "tracking",
+        "state_reason": "registration accepted",
+        "pose_age_ms": 0.0,
+        "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+        "interface": "eth0"
+      }
+    },
+    {
+      "receive_epoch_s": 1792567038.024429,
+      "payload": {
+        "timestamp": 1792567038.0234125,
+        "model_state": "warm",
+        "session_state": "tracking",
+        "worker_pid": 2388,
+        "desired_loaded": true,
+        "pending_start": false,
+        "pose_valid": true,
+        "last_command_id": "cli-1792567004074662008",
+        "last_error": "",
+        "yolo_confidence": 0.9636392593383789,
+        "yolo_cad_iou": 0.9632478162940175,
+        "last_yolo_result": "detected",
+        "yolo_miss_count": 0,
+        "tracking_state": "tracking",
+        "state_reason": "registration accepted",
+        "pose_age_ms": 0.0,
+        "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+        "interface": "eth0"
+      }
+    }
+  ],
+  "ik_diagnostic": {
+    "assumptions": [
+      "zero body roll/pitch",
+      "deployed D435 mount used without TF calibration",
+      "box dimensions 0.355x0.235x0.145 m"
+    ],
+    "pose_source_timestamp_s": 1792567038.033284,
+    "foundationpose_diagnostic": {
+      "timestamp": 1792567038.033284,
+      "state": "tracking",
+      "tracking_state": "tracking",
+      "state_since": 1792566964.8881369,
+      "state_reason": "registration accepted",
+      "pose_valid": true,
+      "pose_age_ms": 0.0,
+      "health_fail_count": 0,
+      "health_recover_count": 155,
+      "projected_visible_fraction": 1.0,
+      "projected_area_px": 71603,
+      "projected_depth_coverage": 0.9917461558873232,
+      "translation_speed_mps": 0.0015884759534859816,
+      "rotation_speed_degps": 1.142218280323716,
+      "last_yolo_timestamp": 1792567037.6593473,
+      "last_yolo_result": "detected",
+      "yolo_miss_count": 0,
+      "yolo_mask_age_ms": 0.0,
+      "yolo_confidence": 0.963782548904419,
+      "yolo_cad_iou": 0.9636528476057035,
+      "reacquire_candidate_count": 0,
+      "registration_attempts": 2,
+      "registration_rejection_reason": "",
+      "detector": "finetuned-yolo best.torchscript 640px class=highest-confidence device=0",
+      "yolo_bbox_norm": [
+        0.3875,
+        0.0063,
+        0.9578,
+        0.4625
+      ],
+      "yolo_contour_norm": [
+        [
+          0.9547,
+          0.1667
+        ],
+        [
+          0.8422,
+          0.0083
+        ],
+        [
+          0.6687,
+          0.0063
+        ],
+        [
+          0.6734,
+          0.0104
+        ],
+        [
+          0.6625,
+          0.0208
+        ],
+        [
+          0.6375,
+          0.0104
+        ],
+        [
+          0.5938,
+          0.0167
+        ],
+        [
+          0.5922,
+          0.0083
+        ],
+        [
+          0.5609,
+          0.0229
+        ],
+        [
+          0.5391,
+          0.0229
+        ],
+        [
+          0.5359,
+          0.0167
+        ],
+        [
+          0.5016,
+          0.0229
+        ],
+        [
+          0.4688,
+          0.0187
+        ],
+        [
+          0.4531,
+          0.0271
+        ],
+        [
+          0.4328,
+          0.0167
+        ],
+        [
+          0.4625,
+          0.0167
+        ],
+        [
+          0.4,
+          0.0229
+        ],
+        [
+          0.3906,
+          0.0667
+        ],
+        [
+          0.3875,
+          0.2313
+        ],
+        [
+          0.3937,
+          0.2917
+        ],
+        [
+          0.3906,
+          0.3708
+        ],
+        [
+          0.3984,
+          0.3896
+        ],
+        [
+          0.4047,
+          0.4521
+        ],
+        [
+          0.4094,
+          0.4604
+        ],
+        [
+          0.7203,
+          0.4562
+        ],
+        [
+          0.7859,
+          0.4458
+        ],
+        [
+          0.875,
+          0.4479
+        ],
+        [
+          0.8922,
+          0.425
+        ],
+        [
+          0.9219,
+          0.3375
+        ],
+        [
+          0.9313,
+          0.275
+        ],
+        [
+          0.9563,
+          0.1812
+        ]
+      ],
+      "pipeline_fps": 2.4927013890007146,
+      "cycle_compute_ms": 376.260726000055,
+      "yolo_inference_ms": 57.36661199989612,
+      "track_inference_ms": 282.4567909999587,
+      "position_m": [
+        0.11808278411626816,
+        -0.1700892448425293,
+        0.7081085443496704
+      ],
+      "rgb_source_frame_id": 1792567037539198486,
+      "depth_source_frame_id": 1792567037539198486
+    },
+    "box_position_operational_body_frame_m": [
+      0.6567460932409084,
+      -0.10055278399999999,
+      0.8525150479461943
+    ],
+    "box_rpy_operational_body_frame_rad": [
+      0.006867470357941553,
+      -0.12218425872097835,
+      -3.1009557281531412
+    ],
+    "ik": {
+      "left": {
+        "success": false,
+        "position_residual_mm": 203.46497218767269,
+        "axis_residual_deg": 14.155233102038915,
+        "target_position_m": [
+          0.648142915625554,
+          0.10676396618125415,
+          0.8511006826460997
+        ]
+      },
+      "right": {
+        "success": false,
+        "position_residual_mm": 238.271014366072,
+        "axis_residual_deg": 21.101991419302173,
+        "target_position_m": [
+          0.6653492708562627,
+          -0.3078695341812541,
+          0.8539294132462888
+        ]
+      }
+    },
+    "physical_command_sent": false,
+    "interpretation": "preflight diagnostic only; TF missing; not paper outcome"
+  }
+}

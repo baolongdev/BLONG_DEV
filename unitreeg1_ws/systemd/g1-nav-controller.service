@@ -1,0 +1,31 @@
+[Unit]
+Description=Guarded Nav2 controller for Unitree G1 (robot_nav.launch.py)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=unitree
+Group=unitree
+WorkingDirectory=/home/unitree/ACLAB_DEV/BLONG_DEV/unitreeg1_ws
+RuntimeDirectory=g1-nav-controller
+RuntimeDirectoryMode=0750
+Environment=PYTHONUNBUFFERED=1
+# env.sh defaults to /run/user/$UID for the profile lock, which does not exist
+# under a systemd unit without a login session. Keep the lock under the
+# RuntimeDirectory created above.
+Environment=G1_NAV_LOCK_DIR=/run/g1-nav-controller
+EnvironmentFile=-/etc/default/g1-nav-controller
+ExecStart=/home/unitree/ACLAB_DEV/BLONG_DEV/unitreeg1_ws/scripts/run_g1_nav_controller.sh
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=45
+KillMode=mixed
+KillSignal=SIGINT
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

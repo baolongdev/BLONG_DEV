@@ -1,0 +1,51 @@
+{
+  "capture_type": "read_only_feedback_rate_probe",
+  "robot_commands": 0,
+  "start_time_ns": 1792584320903589023,
+  "end_time_ns": 1792584332984307137,
+  "duration_s": 12.0,
+  "streams": {
+    "/lowstate:reliable": {
+      "received_count": 0,
+      "unique_source_tick_or_stamp_count": 0,
+      "first_source_tick_or_stamp": null,
+      "last_source_tick_or_stamp": null,
+      "observed_receive_rate_hz": 0.0
+    },
+    "/lf/lowstate:reliable": {
+      "received_count": 1,
+      "unique_source_tick_or_stamp_count": 1,
+      "first_source_tick_or_stamp": 2584685,
+      "last_source_tick_or_stamp": 2584685,
+      "observed_receive_rate_hz": 0.08333333333333333
+    },
+    "/dog_odom:reliable": {
+      "received_count": 1,
+      "unique_source_tick_or_stamp_count": 1,
+      "first_source_tick_or_stamp": 1792584320888900676,
+      "last_source_tick_or_stamp": 1792584320888900676,
+      "observed_receive_rate_hz": 0.08333333333333333
+    },
+    "/lowstate:best_effort": {
+      "received_count": 0,
+      "unique_source_tick_or_stamp_count": 0,
+      "first_source_tick_or_stamp": null,
+      "last_source_tick_or_stamp": null,
+      "observed_receive_rate_hz": 0.0
+    },
+    "/lf/lowstate:best_effort": {
+      "received_count": 0,
+      "unique_source_tick_or_stamp_count": 0,
+      "first_source_tick_or_stamp": null,
+      "last_source_tick_or_stamp": null,
+      "observed_receive_rate_hz": 0.0
+    },
+    "/dog_odom:best_effort": {
+      "received_count": 0,
+      "unique_source_tick_or_stamp_count": 0,
+      "first_source_tick_or_stamp": null,
+      "last_source_tick_or_stamp": null,
+      "observed_receive_rate_hz": 0.0
+    }
+  }
+}

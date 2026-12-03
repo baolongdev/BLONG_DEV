@@ -1,0 +1,154 @@
+{
+  "capture": {
+    "capture_type": "read_only_stationary_robot_feedback",
+    "no_robot_or_arm_commands_published": true,
+    "requested_duration_s": 20.0,
+    "actual_duration_s": 20.007360864,
+    "sample_period_ms": 50.0,
+    "host_start_time_ns": 1792575273351370111,
+    "host_end_time_ns": 1792575293358730975,
+    "sampled_rows_by_file": {
+      "lowstate_imu.csv": 1,
+      "lowstate_motors.csv": 35,
+      "secondary_imu.csv": 1,
+      "dex3_motors.csv": 0,
+      "dog_odom.csv": 1,
+      "cmd_vel.csv": 261,
+      "safety.csv": 355,
+      "fp_status.csv": 39,
+      "fp_pose.csv": 46
+    },
+    "topics": [
+      "/lf/lowstate",
+      "/lf/secondary_imu",
+      "/lf/dex3/left/state",
+      "/lf/dex3/right/state",
+      "/dog_odom",
+      "/cmd_vel_safe",
+      "/g1/safety/status",
+      "/foundationpose/status",
+      "/foundationpose/pose"
+    ],
+    "timestamp_note": "host receive timestamps are UNIX wall time; LowState tick is preserved. Confirm host/source clock alignment before precise cross-device latency claims.",
+    "limitations": [
+      "This is a short static feedback capture, not an approach or grasp trial.",
+      "Motor array indices are preserved as reported; no joint-name map is inferred here.",
+      "Samples are thinned to the requested receive-time period and are not independent trials."
+    ]
+  },
+  "counts": {
+    "lowstate_imu_samples": 1,
+    "lowstate_motor_joint_rows": 35,
+    "secondary_imu_samples": 1,
+    "dex3_motor_rows": 0,
+    "dog_odom_samples": 1,
+    "cmd_vel_samples": 261,
+    "safety_status_samples": 355,
+    "foundationpose_status_samples": 39,
+    "foundationpose_valid_pose_samples": 46,
+    "adjacent_pose_pairs": 45
+  },
+  "cmd_vel_safe": {
+    "nonzero_samples": 0,
+    "max_abs_component": 0.0
+  },
+  "safety": {
+    "ready_counts": {
+      "False": 208,
+      "True": 147
+    },
+    "reason_counts": {
+      "localization_adapter: waiting for SLAM localization": 88,
+      "healthy": 147,
+      "stop_latched": 60,
+      "waiting for SLAM localization": 60
+    }
+  },
+  "foundationpose": {
+    "session_state_counts": {
+      "tracking": 39
+    },
+    "pose_valid_status_counts": {
+      "True": 39
+    },
+    "source_to_host_receive_ms": {
+      "n": 45,
+      "mean": 603.1995035111111,
+      "median": 600.783599,
+      "p95": 720.9118876,
+      "min": 458.581421,
+      "max": 753.105577
+    },
+    "adjacent_translation_delta_mm": {
+      "n": 45,
+      "mean": 0.19261637533978626,
+      "median": 0.1584791515139065,
+      "p95": 0.3666434199246751,
+      "min": 0.061845458286369524,
+      "max": 0.3848579679608142
+    },
+    "adjacent_rotation_delta_raw_deg": {
+      "n": 45,
+      "mean": 0.09365335213079036,
+      "median": 0.09560007416187045,
+      "p95": 0.13648105814688238,
+      "min": 0.04475830594494592,
+      "max": 0.16777284938176362
+    },
+    "adjacent_rotation_delta_box_D2_symmetry_deg": {
+      "n": 45,
+      "mean": 0.09365335213079036,
+      "median": 0.09560007416187045,
+      "p95": 0.13648105814688238,
+      "min": 0.04475830594494592,
+      "max": 0.16777284938176362
+    },
+    "mask_cad_iou": {
+      "n": 46,
+      "mean": 0.918351572376659,
+      "median": 0.9183511707972607,
+      "p95": 0.920332933839024,
+      "min": 0.9162730888944971,
+      "max": 0.9214463390893688
+    },
+    "depth_coverage": {
+      "n": 46,
+      "mean": 0.9886981582140403,
+      "median": 0.9886047713935018,
+      "p95": 0.9903375824924416,
+      "min": 0.9863159937888198,
+      "max": 0.9908302625658238
+    },
+    "visible_fraction": {
+      "n": 46,
+      "mean": 1.0,
+      "median": 1.0,
+      "p95": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "pipeline_fps": {
+      "n": 46,
+      "mean": 2.366732128964176,
+      "median": 2.36598189263069,
+      "p95": 2.4914538754115627,
+      "min": 2.193509306348284,
+      "max": 2.5551916801054047
+    },
+    "cycle_compute_ms": {
+      "n": 46,
+      "mean": 423.5491754564899,
+      "median": 419.9273804999848,
+      "p95": 523.2527980001578,
+      "min": 300.81590500003585,
+      "max": 588.1468820002738
+    }
+  },
+  "limitations": [
+    "Consecutive-frame pose deltas quantify temporal stability only, not pose accuracy or calibrated uncertainty.",
+    "Frames are correlated observations from one object placement and one camera; they are not independent trials.",
+    "Host receive timestamps and camera source timestamps require clock-consistency verification before precise latency claims.",
+    "No motion command was published; a zero /cmd_vel_safe topic does not independently prove zero physical motion.",
+    "There are too few lowstate/IMU/odometry samples for temporal body/joint-motion claims."
+  ]
+}

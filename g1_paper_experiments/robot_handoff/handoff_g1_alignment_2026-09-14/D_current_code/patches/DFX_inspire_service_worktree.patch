@@ -1,0 +1,112 @@
+diff --git a/include/SerialPort.h b/include/SerialPort.h
+index cf7704f..b978b87 100644
+--- a/include/SerialPort.h
++++ b/include/SerialPort.h
+@@ -19,7 +19,8 @@ class SerialPort
+ public:
+   using SharedPtr = std::shared_ptr<SerialPort>;
+ 
+-  SerialPort(std::string port, speed_t baudrate, int timeout_ms = 2)
++  // Default 50ms: 2ms was too short for multi-byte RS485 replies (GetPosition = 20 bytes)
++  SerialPort(std::string port, speed_t baudrate, int timeout_ms = 50)
+   {
+     set_timeout(timeout_ms);
+     Init(port, baudrate);
+@@ -38,24 +39,40 @@ public:
+ 
+   ssize_t recv(uint8_t* data, size_t len)
+   {
+-    FD_ZERO(&rSet_);
+-    FD_SET(fd_, &rSet_);
+-    ssize_t recv_len = 0;
+-
+-    switch (select(fd_ + 1, &rSet_, NULL, NULL, &timeout_))
++    // Accumulate until `len` bytes or overall timeout expires (multiple select rounds).
++    ssize_t total = 0;
++    auto deadline = std::chrono::steady_clock::now() +
++                    std::chrono::seconds(timeout_.tv_sec) +
++                    std::chrono::microseconds(timeout_.tv_usec);
++    // Use at least ~100ms wall budget for multi-byte inspire replies
++    if (timeout_.tv_sec == 0 && timeout_.tv_usec < 100000)
+     {
+-    case -1: // error
+-      // std::cout << "communication error" << std::endl;
+-      break;
+-    case 0: // timeout
+-      // std::cout << "timeout" << std::endl;
+-      break;
+-    default:
+-      recv_len = ::read(fd_, data, len);
+-      break;
++      deadline = std::chrono::steady_clock::now() + std::chrono::milliseconds(100);
+     }
+ 
+-    return recv_len;
++    while (static_cast<size_t>(total) < len)
++    {
++      auto now = std::chrono::steady_clock::now();
++      if (now >= deadline)
++        break;
++      auto remain = std::chrono::duration_cast<std::chrono::microseconds>(deadline - now);
++      timeval tv;
++      tv.tv_sec = remain.count() / 1000000;
++      tv.tv_usec = remain.count() % 1000000;
++
++      FD_ZERO(&rSet_);
++      FD_SET(fd_, &rSet_);
++      int sel = select(fd_ + 1, &rSet_, NULL, NULL, &tv);
++      if (sel < 0)
++        break;
++      if (sel == 0)
++        continue;
++      ssize_t n = ::read(fd_, data + total, len - static_cast<size_t>(total));
++      if (n <= 0)
++        break;
++      total += n;
++    }
++    return total;
+   }
+ 
+   void set_timeout(int timeout_ms)
+diff --git a/include/param.h b/include/param.h
+index 496eab8..ab22f9b 100644
+--- a/include/param.h
++++ b/include/param.h
+@@ -13,6 +13,8 @@ namespace param
+ namespace po = boost::program_options;
+ 
+ inline std::string serial_port;
++inline std::string right_serial;
++inline std::string left_serial;
+ inline std::string network; 
+ inline std::string ns; 
+ inline float threhold;
+@@ -29,7 +31,9 @@ po::variables_map helper(int argc, char** argv)
+   po::options_description desc("Unitree H1 Inspire Hand Serial to DDS");
+   desc.add_options()
+     ("help,h", "produce help message")
+-    ("serial,s", po::value<std::string>(&serial_port)->default_value("/dev/ttyUSB0"), "serial port")
++    ("serial,s", po::value<std::string>(&serial_port)->default_value("/dev/ttyUSB0"), "serial port (h1 single-bus)")
++    ("right", po::value<std::string>(&right_serial)->default_value("/dev/ttyUSB1"), "G1 right hand serial port")
++    ("left", po::value<std::string>(&left_serial)->default_value("/dev/ttyUSB2"), "G1 left hand serial port")
+     ("network", po::value<std::string>(&network)->default_value(""), "DDS network interface")
+     ("namespace", po::value<std::string>(&ns)->default_value("inspire"), "DDS topic namespace")
+     ;
+diff --git a/inspire_g1.cpp b/inspire_g1.cpp
+index 44454c5..27c0463 100644
+--- a/inspire_g1.cpp
++++ b/inspire_g1.cpp
+@@ -12,8 +12,11 @@ class InspireRunner
+ public:
+   InspireRunner()
+   {
+-    serial1 = std::make_shared<SerialPort>("/dev/ttyUSB1", B115200);
+-    serial2 = std::make_shared<SerialPort>("/dev/ttyUSB2", B115200);
++    // Defaults: --right /dev/ttyUSB1  --left /dev/ttyUSB2  (override via CLI)
++    std::cout << "Right hand serial: " << param::right_serial << std::endl;
++    std::cout << "Left  hand serial: " << param::left_serial << std::endl;
++    serial1 = std::make_shared<SerialPort>(param::right_serial, B115200);
++    serial2 = std::make_shared<SerialPort>(param::left_serial, B115200);
+ 
+     // If your left and right hand controls are reversed, you can swap the positions of `serial1` and `serial2` below.
+     righthand = std::make_shared<inspire::InspireHand>(serial1, 1);

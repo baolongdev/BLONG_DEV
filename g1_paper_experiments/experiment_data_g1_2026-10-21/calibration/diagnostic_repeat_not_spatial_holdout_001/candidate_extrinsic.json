@@ -1,0 +1,65 @@
+{
+  "status": "candidate_unvalidated",
+  "method": "setup_weighted_surveyed_centers_with_tag_orientation_prior",
+  "interpretation": "Translation uses independently surveyed box centers; camera rotation still depends on visually assigned box yaw and tag PnP. Not a deployed TF or physical approach result.",
+  "head_posture_id": "FIXED_HEAD_BODY_01",
+  "training_setup_ids": [
+    "CAL02",
+    "CAL03"
+  ],
+  "holdout_setup_id": "CAL04_REPEAT",
+  "training_samples": 302,
+  "holdout_samples": 151,
+  "training_physical_setups": 2,
+  "training_setup_translation_spread_mm": 10.530649472213161,
+  "base_T_camera_color_optical_frame": [
+    [
+      0.08264217488868991,
+      -0.7058636779409291,
+      0.7035102977877234,
+      0.04025038977572376
+    ],
+    [
+      -0.9958749094222465,
+      -0.031956505764024985,
+      0.0849231801252518,
+      0.014492227968969554
+    ],
+    [
+      -0.03746245737934597,
+      -0.7076264903909819,
+      -0.7055928814720588,
+      1.2703511043315108
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "holdout_translation_error_mm": {
+    "median": 5.265324736106532,
+    "p95": 12.946475056365355,
+    "max": 12.946475056365355
+  },
+  "holdout_rotation_error_deg": {
+    "median": 1.103355661542596,
+    "p95": 2.185809495856212,
+    "max": 2.185809495856212
+  },
+  "declared_survey_uncertainty_mm": [
+    10.0
+  ],
+  "base_box_yaw_methods": [
+    "visual_face_alignment"
+  ],
+  "rotation_reference_independently_surveyed": false,
+  "maximum_pose_odom_source_skew_ms": 49.953107,
+  "input_files": [
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL02_survey_v2.csv",
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL03_survey_v2.csv",
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL04_REPEAT.csv"
+  ],
+  "robot_commands": 0
+}

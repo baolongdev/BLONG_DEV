@@ -1,0 +1,12 @@
+{
+  "current_footprint_lethal_intersections": 0,
+  "padded_edges_m": [
+    0.77,
+    0.62,
+    0.77,
+    0.62
+  ],
+  "planning_status": 4,
+  "path_points": 29,
+  "path_poses_with_local_collisions": []
+}

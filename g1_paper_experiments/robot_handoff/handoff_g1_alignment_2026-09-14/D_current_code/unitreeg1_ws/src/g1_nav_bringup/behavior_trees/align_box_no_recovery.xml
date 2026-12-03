@@ -1,0 +1,21 @@
+<!-- Box alignment goal tree (see box_alignment.py, nav2.yaml's
+     alignment_goal_checker comment). Selects the tight alignment_goal_checker
+     (0.02m/0.03rad) instead of the shared goal_checker (0.10m/0.12rad) used by
+     ordinary NavigateToPose goals — the default tolerance would end a
+     0.10-0.15m alignment correction after only a few centimetres.
+
+     No recovery (BackUp etc.): box_alignment.py's own outer loop already
+     re-measures and retries after any failed/incomplete correction; an
+     automatic recovery here would run concurrently with that retry logic
+     instead of helping it. -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="NavigateWithReplanning">
+      <RateController hz="0.5">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath"
+                  goal_checker_id="alignment_goal_checker"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>

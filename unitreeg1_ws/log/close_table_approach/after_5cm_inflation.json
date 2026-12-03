@@ -1,0 +1,14 @@
+{
+  "local": {
+    "samples": 8,
+    "resolution_m": 0.05000000074505806,
+    "inflated_cells_1_253": 1137,
+    "obstacles_254": 1539
+  },
+  "global": {
+    "samples": 3,
+    "resolution_m": 0.05000000074505806,
+    "inflated_cells_1_253": 2905,
+    "obstacles_254": 3763
+  }
+}

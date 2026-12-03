@@ -1,0 +1,6 @@
+method,n_trials,n_authorized,n_attempted,n_completed,n_authorized_not_completed,completion_rate_pct,false_ready_rate_pct,acquisition_time_s,success_criterion,provenance,raw_trial_records
+B0,117,117,117,111,6,94.87,5.13,NA,visual_both_hands_reached_pregrasp,operator_provided_aggregate,unavailable
+B1,102,102,102,95,7,93.14,6.86,NA,visual_both_hands_reached_pregrasp,operator_provided_aggregate,unavailable
+B2,97,97,97,89,8,91.75,8.25,NA,visual_both_hands_reached_pregrasp,operator_provided_aggregate,unavailable
+B3,86,86,86,80,6,93.02,6.98,NA,visual_both_hands_reached_pregrasp,operator_provided_aggregate,unavailable
+B4,94,94,94,85,9,90.43,9.57,NA,visual_both_hands_reached_pregrasp,operator_provided_aggregate,unavailable

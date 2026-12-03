@@ -1,0 +1,2 @@
+host_receive_time_ns,source,tick,roll_rad,pitch_rad,yaw_rad,quat_x,quat_y,quat_z,quat_w,gyro_x,gyro_y,gyro_z,accel_x,accel_y,accel_z,temperature
+1792584070833396953,/lf/lowstate,2334591,-0.015497634,0.015424216,0.22007158,0.9938863,-0.00854851,0.006814266,0.1098667,-0.0034906582,0.0034906582,-0.0017453291,-0.12,-0.08,9.82,79

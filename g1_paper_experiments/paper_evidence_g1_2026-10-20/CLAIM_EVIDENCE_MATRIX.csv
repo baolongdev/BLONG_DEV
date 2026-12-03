@@ -1,0 +1,13 @@
+claim_or_contribution,current_status,current_evidence,blocking_gap,allowed_wording
+Pose/reference pipeline works,supported_as_system_validation,"six SHA-verified bags; paired FoundationPose and AprilTag outputs","same-camera reference limits accuracy interpretation","the pipeline produced synchronized-enough pilot pairs and captured health/failure evidence"
+Clear/oblique pose accuracy,pilot_only,"four stable trials with mean disagreement 8.23--11.02 mm and 0.58--1.67 deg; exact RGB source-time pairs","few trials; same-camera reference; no independent-sensor ground truth","descriptive disagreement in the recorded pilot conditions"
+Health predicts pose error,not_established,"trial 002 high error/low health; trial 004 low IoU but low error","no fitted uncertainty model; no held-out calibration analysis","individual health signals alone were insufficient in observed cases"
+Calibrated pose uncertainty,blocked,"pose/error/health samples and source timestamps exist","independent reference; calibration/evaluation split; coverage analysis","proposed uncertainty model only"
+Reliable loss detection,partial,"29.28 s invalid time during strong occlusion","one trial; transition timing not hardware synchronized","the observed strong occlusion triggered degradation and reacquisition"
+Reliable reacquisition,contradicted_by_observed_case,"reported stable recovery after 4.25 s but source-time recovery poses had 81.22 mm/179.44 task-aware deg mean error","guard not implemented; repeated tests absent","one false-reacquisition case was observed"
+Nominal stance improves approach,blocked,"no physical approach trials","stance selector plus paired two-arm approach outcomes","method proposal only"
+Robust stance improves approach,blocked,"no physical approach trials","uncertainty model; robust feasibility; paired outcomes","method proposal only"
+Active sensing adds benefit,blocked,"no active-view policy trials","three-policy matched-budget ablation","method proposal only"
+Readiness predicts physical success,blocked,"no readiness-to-approach chain","physical approach after ready/reject decisions","readiness mechanism only"
+End-to-end grasp/lift reliability,blocked,"no grasp or lift trials","frozen success criteria plus repeated physical trials","not claimable"
+

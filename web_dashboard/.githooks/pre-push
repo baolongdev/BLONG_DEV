@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+#
+# Chặn push trực tiếp lên nhánh được bảo vệ (main).
+# `develop` cho phép push (nhánh tích hợp); `main` chỉ vào qua Pull Request.
+# Kích hoạt: chạy `make setup-hooks`.
+#
+PROTECTED_REMOTE="main"
+
+# stdin: <local ref> <local sha> <remote ref> <remote sha>
+while read -r local_ref local_sha remote_ref remote_sha; do
+  for p in $PROTECTED_REMOTE; do
+    if [ "$remote_ref" = "refs/heads/$p" ]; then
+      cat >&2 <<EOF
+
+  ✋ KHÔNG push trực tiếp lên 'origin/$p'.
+
+  Quy trình: push nhánh feature, rồi mở Pull Request vào 'develop'
+  (và 'develop' → 'main' khi release).
+  (Bỏ qua khẩn cấp — không khuyến khích: git push --no-verify)
+
+EOF
+      exit 1
+    fi
+  done
+done
+
+exit 0

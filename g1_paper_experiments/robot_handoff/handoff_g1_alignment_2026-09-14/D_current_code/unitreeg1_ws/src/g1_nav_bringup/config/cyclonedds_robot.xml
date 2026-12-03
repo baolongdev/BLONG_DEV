@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Robot-only template. scripts/env.sh resolves the interface currently
+     carrying 192.168.123.164 and exports G1_NAV_DDS_INTERFACE before CycloneDDS
+     expands it here. Domain 0 was re-confirmed onboard on 2026-08-08. -->
+<CycloneDDS xmlns="https://cdds.io/config">
+  <Domain Id="0">
+    <General>
+      <Interfaces>
+        <NetworkInterface name="${G1_NAV_DDS_INTERFACE}" multicast="default" />
+      </Interfaces>
+      <AllowMulticast>default</AllowMulticast>
+    </General>
+  </Domain>
+</CycloneDDS>

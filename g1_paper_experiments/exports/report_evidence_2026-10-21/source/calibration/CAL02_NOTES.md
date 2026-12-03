@@ -1,0 +1,7 @@
+# CAL02 — provisional second placement
+
+The operator initially reported box-center X=0.75 m, Y=+0.02 m, Z=0.82 m, with the tag facing G1. They confirmed that only the box moved; G1/camera remained in place. A requested remeasurement gave X=0.75 m, Y=+0.02 m, Z=0.825 m. The retained `CAL02_retry.csv` contains the **original** Z=0.82 m survey entry; the versioned correction is `CAL02_survey_v2.csv` with `CAL02_survey_v2.audit.json`. The large disagreement with tag-observed displacement remains after remeasurement.
+
+`CAL02.csv` is an unsuccessful 10 s recorder attempt: 0 accepted pairs, 150 pose frames rejected by the original arrival-order odometry matching. Retain it as a diagnostic only. The recorder was corrected to wait for a matching odometry message by source timestamp. `CAL02_retry.csv` contains 150 accepted pairs, 0 rejected, 0 robot commands. It uses the originally reported physical coordinates and must not be used as a validated survey until remeasurement is complete.
+
+Individual single-placement transforms from CAL01 and CAL02 differ by 133.5 mm translation and 5.19° rotation. Using CAL01 to project the CAL02 tag pose into the robot frame predicts box center approximately (0.676, +0.059, 0.848) m, versus the remeasured tape reading (0.750, +0.020, 0.825) m: about 86.8 mm position disagreement. This exceeds the stated ±10 mm measurement uncertainty. Possible sources include inconsistent floor origin/box-center measurement, an unmeasured change of box yaw or tag attachment, or camera/tag-pose error. No extrinsic has been accepted or deployed.

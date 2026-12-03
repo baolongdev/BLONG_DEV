@@ -1,0 +1,35 @@
+{
+  "goal_id": 15,
+  "goal": {
+    "id": 15,
+    "state": "aborted",
+    "active": false,
+    "target": {
+      "x": -0.34874121110506173,
+      "y": 0.3801556820126014,
+      "yaw": -0.04834938665190289
+    },
+    "last_event": "result",
+    "message": "source already active",
+    "distance_remaining": 0.5656854510307312,
+    "recoveries": 0,
+    "result_status": 6,
+    "elapsed_s": 3.3
+  },
+  "safe_vx_range": [
+    -0.1538,
+    0.0
+  ],
+  "feedback_first": [
+    0.09315229959529137,
+    -0.002695726619060368,
+    1.124264121055603
+  ],
+  "feedback_last": [
+    0.09270557503277577,
+    0.006044399359832253,
+    0.5656854510307312
+  ],
+  "reported_map_translation_m": 0.009,
+  "reported_odom_translation_m": 0.088
+}

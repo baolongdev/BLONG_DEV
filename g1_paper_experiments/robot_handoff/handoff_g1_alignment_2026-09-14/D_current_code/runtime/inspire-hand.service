@@ -1,0 +1,43 @@
+# inspire-hand.service — cầu nối serial (/dev/ttyUSB1 phải, /dev/ttyUSB2 trái)
+# ↔ DDS (rt/inspire/cmd, rt/inspire/state) cho tay Inspire RH56DFQ, tương tự
+# realsense-rgbd.service phục vụ camera D435i.
+#
+# CHƯA cài/enable/start — đây chỉ là file mẫu. Cài thủ công:
+#   sudo cp deploy/inspire-hand.service /etc/systemd/system/inspire-hand.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now inspire-hand.service
+#   systemctl status inspire-hand.service
+#   journalctl -u inspire-hand.service -f
+#
+# Sau khi service chạy (log in ra "dùng network interface: ethX" và không có
+# "Open serial port ... failed"), engage() ở backend web_dashboard
+# (drivers/inspire_hand.py) mới nhận được rt/inspire/state và không còn
+# timeout nữa.
+#
+# Nếu log báo "Open serial port /dev/ttyUSB* failed" dù user unitree đã ở
+# nhóm dialout (xem README.md mục FAQ #2 — README ví dụ chạy bằng sudo): đổi
+# User=unitree/Group=unitree bên dưới thành User=root/Group=root.
+
+[Unit]
+Description=Inspire RH56DFQ hand serial-to-DDS bridge (inspire_g1)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=unitree
+Group=unitree
+SupplementaryGroups=dialout
+WorkingDirectory=/home/unitree/projects/DFX_inspire_service
+ExecStart=/home/unitree/projects/DFX_inspire_service/deploy/run_inspire_g1.sh
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=8
+KillSignal=SIGINT
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

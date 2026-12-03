@@ -1,0 +1,71 @@
+{
+  "status": "candidate_unvalidated",
+  "interpretation": "Fixed base-to-camera transform for one head/body posture; physical survey and palm frames still require independent validation.",
+  "head_posture_id": "FIXED_HEAD_BODY_01",
+  "training_setup_ids": [
+    "CAL01",
+    "CAL02"
+  ],
+  "holdout_setup_id": "CAL03",
+  "training_samples": 299,
+  "holdout_samples": 152,
+  "training_physical_setups": 2,
+  "training_setup_candidate_translation_spread_mm": 133.20711497970757,
+  "training_setup_candidate_rotation_spread_deg": 5.193017658108474,
+  "fit_weighting": "equal_weight_per_physical_setup_after_within_setup_collapse",
+  "base_T_camera_color_optical_frame": [
+    [
+      0.06172913202187575,
+      -0.7053976381299927,
+      0.7061187480731921,
+      0.007420125537196232
+    ],
+    [
+      -0.9972887976246179,
+      -0.015198397717715618,
+      0.0720004363824102,
+      0.04351784218571249
+    ],
+    [
+      -0.04005706419932917,
+      -0.7086488416891973,
+      -0.7044233462771441,
+      1.279034509099675
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "holdout_translation_error_mm": {
+    "median": 31.563458144697258,
+    "p95": 31.563458144697258,
+    "max": 31.563458144697258
+  },
+  "holdout_rotation_error_deg": {
+    "median": 0.19505236857720717,
+    "p95": 1.5752287168907277,
+    "max": 1.5752287168907277
+  },
+  "declared_survey_uncertainty_mm": [
+    10.0
+  ],
+  "base_box_yaw_methods": [
+    "visual_face_alignment"
+  ],
+  "rotation_reference_independently_surveyed": false,
+  "maximum_pose_odom_source_skew_ms": 49.953107,
+  "body_height_range_m": [
+    0.7195369005203247,
+    0.7195512652397156
+  ],
+  "maximum_body_orientation_change_deg": 0.1842920293752773,
+  "input_files": [
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL01.csv",
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL02_survey_v2.csv",
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL03_survey_v2.csv"
+  ],
+  "robot_commands": 0
+}

@@ -1,0 +1,68 @@
+{
+  "test_type": "read_only_camera_latency_preflight",
+  "duration_s": 10.03554529400003,
+  "rgb_frames": 60,
+  "observed_fps": 5.9787483631679,
+  "source_to_callback_ms": {
+    "n": 60,
+    "mean": 102.09676673333334,
+    "median": 100.91579949999999,
+    "p95_nearest_rank": 111.878562,
+    "minimum": 94.282992,
+    "maximum": 112.279232
+  },
+  "camera_info": {
+    "source_timestamp_ns": 1792724326834795439,
+    "frame_id": "camera_color_optical_frame",
+    "width": 640,
+    "height": 480,
+    "distortion_model": "plumb_bob",
+    "d": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "k": [
+      605.28125,
+      0.0,
+      306.2288818359375,
+      0.0,
+      605.1911010742188,
+      252.19424438476562,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "r": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "p": [
+      605.28125,
+      0.0,
+      306.2288818359375,
+      0.0,
+      0.0,
+      605.1911010742188,
+      252.19424438476562,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  "limitations": [
+    "Callback wall time is a receive-side proxy, not the controller decision time.",
+    "No object pose or arm action is measured by this camera-only check."
+  ]
+}

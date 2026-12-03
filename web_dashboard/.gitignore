@@ -1,0 +1,144 @@
+# =============================================================================
+# G1 Web Dashboard — gitignore tổng
+# Repo root: web_dashboard/
+# Deploy UI: cd frontend && npm install && npm run build  →  frontend/out/
+# =============================================================================
+
+# --- Python (Flask server.py) ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.cover
+
+# --- Secrets / env ---
+.env
+.env.*
+!.env.example
+!.env.template
+
+# --- Node.js / Next.js (frontend/) ---
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.turbo/
+frontend/.swc/
+frontend/.vercel/
+frontend/next-env.d.ts
+
+# Package manager logs & caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.npm/
+.yarn/
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# --- IDE / editor ---
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+.cursor/
+
+# --- OS ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Logs & temp ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# --- Misc build / cache ---
+.cache/
+*.tsbuildinfo
+.parcel-cache/
+.turbo/
+coverage/
+.nyc_output/
+
+# --- Code review artifacts (not user-facing) ---
+REVIEW-*.md
+FIXES_*.md
+skills-lock.json
+
+# --- Claude Code / AI agent ---
+.claude/settings.local.json
+.claude/scheduled_tasks.json
+.claude/worktrees/
+.claude/projects/
+.aider*
+.cursorignore
+# Giữ cấu hình dùng chung (bỏ ignore nếu muốn commit):
+!.claude/settings.json
+
+# --- Runtime server (Flask + C++ DDS reader) ---
+*.pid
+server.pid
+backend/*.log
+sensor_dump*.txt
+lowstate_*.log
+
+# --- Ảnh chụp / xuất từ Pose viewer (canvas.toDataURL) ---
+g1-pose-*.png
+screenshots/
+
+# --- Local / machine-specific (uncomment if needed) ---
+# frontend/out/          # bỏ comment nếu muốn commit bản build sẵn lên robot
+# package-lock.json      # không khuyến nghị — nên giữ lockfile trong git
+# --- Dữ liệu runtime web dashboard (pose/chuỗi do người dùng tạo + log lệnh) ---
+backend/data/
+backend/state.json
+backend/api/script_definition.json
+backend/.tts_cache/
+backend/xiaozhi/*.sqlite3
+backend/xiaozhi/__pycache__/
+backend/xiaozhi/audio/__pycache__/
+
+# --- Runtime audio library / recordings ---
+*.wav
+
+# Scratch worktrees created for isolated plan execution (superpowers)
+.worktrees/

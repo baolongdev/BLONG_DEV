@@ -1,0 +1,7 @@
+# Reviewer mặc định cho mọi thay đổi.
+# Cập nhật username nếu cần thêm người review.
+*           @baolongdev
+
+# Khu vực nhạy cảm — căn chỉnh skeleton/3D
+/frontend/src/features/pose/   @baolongdev
+/backend/                      @baolongdev

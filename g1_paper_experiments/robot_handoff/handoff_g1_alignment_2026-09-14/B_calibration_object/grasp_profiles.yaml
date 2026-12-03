@@ -1,0 +1,47 @@
+g1_grasp_alignment:
+  ros__parameters:
+    dry_run: true
+    enable_motion_output: false
+    pose_topic: /foundationpose/pose
+    status_topic: /foundationpose/status
+    odom_topic: /odom
+    control_rate_hz: 20.0
+    pose_timeout_s: 0.50
+    status_timeout_s: 0.75
+    odom_timeout_s: 0.35
+    required_observations: 3
+    max_translation_jump_m: 0.15
+    max_rotation_jump_rad: 0.50
+
+    # PROVISIONAL fixed-head extrinsic. Recalibrate if the head posture changes.
+    base_to_camera_xyz: [0.0536635, 0.01753, 1.26073]
+    base_to_camera_rpy: [0.0, 0.8307767239493009, 0.0]
+    object_z_correction_rad: 1.5707963267948966
+
+    profile_name: large_box_v1
+    # PROVISIONAL bounds: replace from grasp_pose_calibrate + grasp trials.
+    grasp_x_min_m: 0.42
+    grasp_x_max_m: 0.50
+    grasp_y_abs_max_m: 0.05
+    grasp_yaw_abs_max_rad: 0.0872665
+    stable_time_s: 0.75
+
+    # Commands exceed the observed G1 gait deadband; displacement is bounded
+    # by duration and must be characterized barehand before box trials.
+    forward_command_mps: 0.12
+    backward_command_mps: -0.12
+    lateral_command_mps: 0.12
+    yaw_command_radps: 0.30
+    forward_duration_s: 0.30
+    backward_duration_s: 0.25
+    lateral_duration_s: 0.25
+    yaw_duration_s: 0.20
+    post_primitive_settle_s: 0.70
+
+    default_max_duration_s: 30.0
+    default_max_primitives: 12
+    max_total_translation_m: 0.60
+    max_total_rotation_rad: 0.80
+    guard_status_timeout_s: 0.40
+    mux_state_timeout_s: 0.50
+    control_state_timeout_s: 0.60

@@ -1,0 +1,10 @@
+---
+bool ready
+bool armed
+int32 fsm_id
+string owner
+string bridge_state
+float64 command_age_s
+int32 last_rpc_code
+string fault
+

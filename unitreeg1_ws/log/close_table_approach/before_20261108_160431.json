@@ -1,0 +1,20 @@
+{
+  "/global_costmap/global_costmap": {
+    "footprint": "[[0.15, 0.25], [-0.25, 0.25], [-0.25, -0.25], [0.15, -0.25]]",
+    "inflation_layer.inflation_radius": 0.4
+  },
+  "/local_costmap/local_costmap": {
+    "footprint": "[[0.15, 0.25], [-0.25, 0.25], [-0.25, -0.25], [0.15, -0.25]]",
+    "inflation_layer.inflation_radius": 0.4
+  },
+  "/controller_server": {
+    "goal_checker.xy_goal_tolerance": 0.05,
+    "FollowPath.vx_max": 0.4,
+    "FollowPath.vx_min": -0.4,
+    "FollowPath.vy_max": 0.15,
+    "FollowPath.wz_max": 0.8
+  },
+  "/planner_server": {
+    "GridBased.tolerance": 0.1
+  }
+}

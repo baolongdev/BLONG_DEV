@@ -1,0 +1,159 @@
+{
+  "status": "diagnostic_only_not_paper_outcome",
+  "mode": "offline_no_robot_command_existing_bimanual_open_mode_ik",
+  "bag": "/home/unitree/ACLAB_DEV/BLONG_DEV/g1_paper_experiments/experiment_data_g1_2026-10-21/preflight_live/ref_check_003_bag",
+  "ik_backend": "/home/unitree/ACLAB_DEV/BLONG_DEV/g1_paper_experiments/robot_handoff/handoff_g1_alignment_2026-09-14/D_current_code/web_dashboard/backend/drivers/box_grip_ik.py",
+  "fp_valid_pose_rows_in_bag": 128,
+  "fp_pose_rows_exported": 127,
+  "fp_pose_rows_excluded_no_reference_pair": 1,
+  "unpaired_fp_source_timestamps_ns": [
+    1792568684965190041
+  ],
+  "ik_frames_sampled": 3,
+  "nominal_box_size_m": [
+    0.355,
+    0.235,
+    0.145
+  ],
+  "operational_open_grip_clearance_m": 0.09,
+  "operational_position_tolerance_m": 0.025,
+  "operational_axis_tolerance_deg": 36.0,
+  "assumed_body_roll_pitch_rad": [
+    0.0,
+    0.0
+  ],
+  "samples": [
+    {
+      "fp_source_timestamp_ns": 1792568685301803746,
+      "fp_record_timestamp_ns": 1792568685791986608,
+      "source_index": 0,
+      "box_position_in_operational_body_frame_m": [
+        0.6579980522859082,
+        -0.090423228,
+        0.8058496016680317
+      ],
+      "box_rpy_in_operational_body_frame_rad": [
+        -0.03976243483026979,
+        0.005329329468154023,
+        -0.4313806468444731
+      ],
+      "left_target_position_m": [
+        0.7446505560155708,
+        0.09793695160729221,
+        0.7976011875362473
+      ],
+      "right_target_position_m": [
+        0.5713455485562456,
+        -0.2787834076072922,
+        0.814098015799816
+      ],
+      "left_solver_success": false,
+      "right_solver_success": false,
+      "left_position_residual_mm": 313.0608104485183,
+      "right_position_residual_mm": 162.5578501358376,
+      "left_axis_residual_deg": 30.45836063760805,
+      "right_axis_residual_deg": 26.52327118539139
+    },
+    {
+      "fp_source_timestamp_ns": 1792568701486127863,
+      "fp_record_timestamp_ns": 1792568701934876068,
+      "source_index": 63,
+      "box_position_in_operational_body_frame_m": [
+        0.6583492460788107,
+        -0.090202348,
+        0.8058865718293355
+      ],
+      "box_rpy_in_operational_body_frame_rad": [
+        -0.03999319670451934,
+        0.005731465684344848,
+        -0.4307854393258711
+      ],
+      "left_target_position_m": [
+        0.744885560811824,
+        0.09820913953172387,
+        0.7975903318067752
+      ],
+      "right_target_position_m": [
+        0.5718129313457975,
+        -0.27861383553172386,
+        0.8141828118518959
+      ],
+      "left_solver_success": false,
+      "right_solver_success": false,
+      "left_position_residual_mm": 313.2061212727457,
+      "right_position_residual_mm": 162.89307176299369,
+      "left_axis_residual_deg": 30.59568466460743,
+      "right_axis_residual_deg": 26.473468106093122
+    },
+    {
+      "fp_source_timestamp_ns": 1792568717106119431,
+      "fp_record_timestamp_ns": 1792568717753804518,
+      "source_index": 126,
+      "box_position_in_operational_body_frame_m": [
+        0.6580762750275946,
+        -0.090308415,
+        0.8059325718601498
+      ],
+      "box_rpy_in_operational_body_frame_rad": [
+        -0.04198219455741215,
+        0.004118449689847197,
+        -0.43395236247240976
+      ],
+      "left_target_position_m": [
+        0.7452123296171096,
+        0.09780781770965857,
+        0.7972238990738615
+      ],
+      "right_target_position_m": [
+        0.5709402204380796,
+        -0.2784246477096586,
+        0.8146412446464381
+      ],
+      "left_solver_success": false,
+      "right_solver_success": false,
+      "left_position_residual_mm": 313.6704819976864,
+      "right_position_residual_mm": 161.8919599267845,
+      "left_axis_residual_deg": 30.772097954546783,
+      "right_axis_residual_deg": 26.617578820658558
+    }
+  ],
+  "recorded_topics": [
+    "/camera/aligned/camera_info",
+    "/dog_odom",
+    "/experiment/reference/box_pose",
+    "/experiment/reference/status",
+    "/foundationpose/pose",
+    "/foundationpose/status",
+    "/tf",
+    "/tf_static"
+  ],
+  "topic_message_counts": {
+    "/camera/aligned/camera_info": 194,
+    "/dog_odom": 1658,
+    "/experiment/reference/box_pose": 193,
+    "/experiment/reference/status": 193,
+    "/foundationpose/pose": 128,
+    "/foundationpose/status": 64,
+    "/tf": 1665,
+    "/tf_static": 1
+  },
+  "gates": {
+    "camera_to_body_calibrated": false,
+    "camera_to_body_tf_recorded": false,
+    "joint_feedback_recorded": false,
+    "body_roll_pitch_recorded": false,
+    "physical_inspire_palm_frame_validated": false,
+    "box_to_palm_targets_validated": false,
+    "orientation_ik_checked_by_existing_solver": true,
+    "collision_and_approach_path_checked": false,
+    "safe_to_command_robot": false,
+    "usable_as_physical_approach_result": false
+  },
+  "limitations": [
+    "The deployed open-mode IK, 90 mm clearance, object-axis correction and box dimensions are used, but camera mounting is not calibrated.",
+    "This bag did not record body roll/pitch or joint feedback; zero roll/pitch is assumed and the actual start configuration is unknown.",
+    "The solver targets rubber-hand palm frames, not validated physical Inspire palm/contact frames.",
+    "No scene/self collision, trajectory or physical two-arm approach outcome is checked.",
+    "Three sampled frames from one static trial are correlated; frame count is not the number of independent trials."
+  ]
+}

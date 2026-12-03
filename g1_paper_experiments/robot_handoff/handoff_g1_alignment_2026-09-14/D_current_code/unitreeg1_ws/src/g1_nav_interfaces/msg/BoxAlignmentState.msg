@@ -1,0 +1,13 @@
+builtin_interfaces/Time stamp
+string state
+bool dry_run
+bool pose_valid
+string selected_face
+float64 object_distance_m
+float64 distance_error_m
+float64 lateral_error_m
+float64 yaw_error_rad
+float64 command_vx
+float64 command_vy
+float64 command_wz
+string message

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+
+# Local outputs
+output/
+*.jpg
+*.jpeg
+*.png
+!print/*.png
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.log

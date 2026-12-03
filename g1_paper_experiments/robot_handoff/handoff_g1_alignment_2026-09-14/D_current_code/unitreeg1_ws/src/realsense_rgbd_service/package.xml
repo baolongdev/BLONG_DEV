@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>realsense_rgbd_service</name>
+  <version>0.1.0</version>
+  <description>Subscriber-aware aligned RealSense RGB-D publisher for the G1.</description>
+  <maintainer email="unitree@example.com">unitree</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>diagnostic_msgs</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

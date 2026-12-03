@@ -1,0 +1,41 @@
+# One onboard owner for Unitree FSM and SLAM state-changing RPCs. Launch files
+# override allow_state_changes, but its default remains false here and in code.
+g1_robot_interface:
+  ros__parameters:
+    use_sim_time: false
+    allow_state_changes: false
+    enable_velocity_commands: false
+    expected_owner: ai
+
+    # Final guarded input. Only Collision Monitor may publish this topic.
+    cmd_vel_safe_topic: /cmd_vel_safe
+    health_topic: /g1/safety/status
+    command_timeout_s: 0.25
+    # Match LocoClient.Move default; bridge freshness still expires at 0.25 s
+    # and sends explicit zero. Firmware expiry bounds a bridge/process failure.
+    command_duration_s: 1.0
+    command_rate_hz: 10.0
+    state_check_period_s: 0.50
+    state_validity_s: 1.0
+    # FSM 500 is monitored from the onboard 100 Hz state stream. Ownership is
+    # still verified independently through the motion-switcher RPC.
+    sport_state_topic: /sportmodestate
+    fsm_state_timeout_s: 0.25
+    velocity_rpc_timeout_s: 0.20
+    stop_refresh_count: 5
+    # Commissioning clamp below BotBrain's G1 driver-side maximum.
+    max_velocity_x: 0.40
+    max_velocity_y: 0.18
+    max_velocity_yaw: 0.80
+    sport_request_topic: /api/sport/request
+    sport_response_topic: /api/sport/response
+    motion_switcher_request_topic: /api/motion_switcher/request
+    motion_switcher_response_topic: /api/motion_switcher/response
+    slam_request_topic: /api/slam_operate/request
+    slam_response_topic: /api/slam_operate/response
+
+    map_directory: /home/unitree/maps
+    rpc_timeout_s: 3.0
+    fsm_timeout_s: 15.0
+    poll_interval_s: 0.25
+    zero_command_attempts: 5

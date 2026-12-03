@@ -1,0 +1,1 @@
+host_receive_time_ns,side,motor_index,q_rad,dq_rad_s,ddq_rad_s2,tau_est,mode,motorstate

@@ -1,0 +1,90 @@
+protocol_version: pilot-v1
+created_at: "2026-09-25T00:00:00+08:00"
+status: pilot_locked
+notes:
+  - Values may be changed after the pilot, but any change creates a new protocol version.
+  - Final-evaluation data collection starts only after main-v1 is frozen.
+
+time_contract:
+  clock: ros_time_synchronized_to_system_clock
+  reference_interpolation: linear_translation_slerp_rotation
+  maximum_pose_reference_skew_ms: 33.0
+  maximum_tf_age_ms: 100.0
+  maximum_pose_age_at_command_ms: 200.0
+
+object_contract:
+  object_id: box_355x235x145_v1
+  dimensions_m: [0.355, 0.235, 0.145]
+  model_origin: geometric_center
+  geometric_symmetry_group: cuboid_D2
+  task_symmetry_group: identity_only
+  symmetry_selection_rule: task_symmetry_group_when_printed_face_or_grasp_semantics_matter
+
+health_contract:
+  minimum_mask_iou: 0.25
+  minimum_depth_coverage: 0.20
+  minimum_visible_fraction: 0.10
+  required_consecutive_valid_frames: 3
+  temporal_window_frames: 10
+  tracking_loss_definition: pose_invalid_or_nontracking_for_at_least_0.50_s
+  reacquisition_definition: three_consecutive_valid_stable_frames_after_loss
+
+uncertainty_contract:
+  method: split_conformal_monotone_health_score
+  target_coverage: 0.90
+  calibration_data_must_be_disjoint_from_final_evaluation: true
+  maximum_translation_bound_m_for_ready: 0.030
+  maximum_rotation_bound_rad_for_ready: 0.174533
+  minimum_robust_bimanual_feasibility_probability: 0.90
+
+approach_outcome:
+  both_palms_required: true
+  maximum_each_palm_translation_error_m: 0.030
+  maximum_each_palm_rotation_error_rad: 0.174533
+  sustain_time_s: 1.0
+  collision_allowed: false
+  safety_stop_allowed: false
+  operator_intervention_allowed: false
+  success_rule: both palm targets reached simultaneously within thresholds and sustained
+
+grasp_lift_outcome:
+  enabled_if_implemented: true
+  both_hands_contact_required: true
+  minimum_object_clearance_above_support_m: 0.050
+  minimum_hold_time_s: 3.0
+  operator_intervention_allowed: false
+
+active_sensing_budget:
+  maximum_additional_views: 2
+  maximum_extra_observation_time_s: 10.0
+  maximum_viewpoint_motion_m: 0.30
+  matched_for_geometric_and_task_aware_methods: true
+
+trial_budget:
+  maximum_total_trial_time_s: 120.0
+  readiness_timeout_s: 30.0
+  approach_timeout_s: 30.0
+
+conditions:
+  - id: CLEAR_NOMINAL
+    definition: unobstructed box, nominal workspace placement
+  - id: PARTIAL_OCCLUSION
+    definition: fixed occluder and premeasured image-space occlusion fraction
+  - id: WORKSPACE_BOUNDARY
+    definition: target near the frozen bimanual workspace boundary
+
+exclusions:
+  allowed_reasons:
+    - hardware_fault_before_trial
+    - independent_reference_unavailable
+    - timestamp_skew_exceeds_limit
+    - corrupted_log
+  policy: retain row, mark excluded=true, preserve evidence, and rerun with a new trial_id
+  forbidden_posthoc_exclusions:
+    - perception_failure
+    - readiness_rejection
+    - timeout
+    - approach_failure
+    - tracking_loss
+    - safety_stop
+

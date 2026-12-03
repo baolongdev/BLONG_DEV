@@ -1,0 +1,67 @@
+{
+  "status": "candidate_unvalidated",
+  "interpretation": "Fixed base-to-camera transform for one head/body posture; physical survey and palm frames still require independent validation.",
+  "head_posture_id": "FIXED_HEAD_BODY_01",
+  "training_setup_ids": [
+    "CAL01",
+    "CAL02"
+  ],
+  "holdout_setup_id": "CAL03",
+  "training_samples": 299,
+  "holdout_samples": 152,
+  "base_T_camera_color_optical_frame": [
+    [
+      0.061870114231052084,
+      -0.7054295166470854,
+      0.706074561224307,
+      0.04936786319977671
+    ],
+    [
+      -0.9972801670774736,
+      -0.015303464253191705,
+      0.07209765832382004,
+      0.0021816981844256303
+    ],
+    [
+      -0.04005442945497504,
+      -0.7086148467432165,
+      -0.7044576933046623,
+      1.277976507596285
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "holdout_translation_error_mm": {
+    "median": 35.16125134093937,
+    "p95": 35.74386803637844,
+    "max": 35.74386803637844
+  },
+  "holdout_rotation_error_deg": {
+    "median": 0.19131058112662264,
+    "p95": 1.5792961889795702,
+    "max": 1.5792961889795702
+  },
+  "declared_survey_uncertainty_mm": [
+    10.0
+  ],
+  "base_box_yaw_methods": [
+    "visual_face_alignment"
+  ],
+  "rotation_reference_independently_surveyed": false,
+  "maximum_pose_odom_source_skew_ms": 49.953107,
+  "body_height_range_m": [
+    0.7195369005203247,
+    0.7195512652397156
+  ],
+  "maximum_body_orientation_change_deg": 0.1842920293752773,
+  "input_files": [
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL01.csv",
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL02_retry.csv",
+    "g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL03.csv"
+  ],
+  "robot_commands": 0
+}

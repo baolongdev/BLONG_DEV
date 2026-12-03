@@ -1,0 +1,83 @@
+g1_box_alignment:
+  ros__parameters:
+    dry_run: true
+    enable_motion_output: false
+    # pulsed: commissioning state machine; continuous: direct visual pursuit.
+    control_mode: pulsed
+    pose_topic: /foundationpose/pose
+    status_topic: /foundationpose/status
+    control_rate_hz: 20.0
+    pose_timeout_s: 0.50
+    status_timeout_s: 0.75
+    required_valid_samples: 5
+    max_translation_jump_m: 0.15
+    max_rotation_jump_rad: 0.50
+    default_max_duration_s: 30.0
+    # 2026-08-25: hạ từ 0.35 để robot nhắm gần thùng hơn cho tác vụ lấy vật.
+    # KHÔNG hạ dưới ~0.28 — robot có nửa chiều sâu footprint 0.25m
+    # (local_costmap footprint polygon), gần hơn nữa là thân robot bắt đầu
+    # chồng lên vị trí thùng. Đây là tham số khoảng cách MỤC TIÊU của riêng
+    # tính năng canh thùng — KHÔNG đụng tới cloud_filter/velocity_guard (an
+    # toàn va chạm chung, áp dụng mọi chuyển động, không nới ở đây).
+    target_center_distance_m: 0.30
+    minimum_center_distance_m: 0.28
+    minimum_face_score: 0.50
+    face_ambiguity_margin: 0.05
+    maximum_side_vertical_component: 0.65
+    base_to_camera_xyz: [0.0536635, 0.01753, 1.26073]
+    base_to_camera_rpy: [0.0, 0.8307767239493009, 0.0]
+    object_z_correction_rad: 1.5707963267948966
+    gain_x: 0.8
+    gain_y: 1.0
+    gain_yaw: 1.2
+    # Empirical gait threshold: smaller linear commands often produce no motion.
+    # Active commissioning must validate these and use observe-between-pulse logic.
+    min_effective_vx: 0.12
+    min_effective_vy: 0.12
+    # First hardware trial showed no visible response at 0.15 rad/s. Keep the
+    # same 0.075 rad commanded rotation budget using 0.30 rad/s for 0.25 s.
+    min_effective_wz: 0.30
+    max_vx: 0.18
+    max_vy: 0.18
+    max_wz: 0.30
+    orient_first_yaw_rad: 0.45
+    linear_command_deadband_m: 0.02
+    # 2026-08-25: từng siết yaw_tolerance_rad xuống 0.035 để "đứng thẳng
+    # hơn" — NHƯNG mỗi pulse quay chỉnh yaw đi được ~0.075 rad (min_effective_wz
+    # 0.30 rad/s * pulse_duration_s 0.25s, cần đủ lớn mới có tác dụng thật —
+    # xem comment min_effective_wz), LỚN HƠN ngưỡng 0.035 → dễ quay qua-quay
+    # lại quanh mức đó mãi, không bao giờ lọt hẳn vào trong ngưỡng. Vì yaw
+    # đứng đầu thứ tự ưu tiên (yaw→lateral→distance trong select_single_axis),
+    # kẹt ở đây thì KHÔNG BAO GIỜ được đi tới bước chỉnh khoảng cách (vx) dù
+    # lateral/distance đã sẵn sàng — timeout mà chưa từng tiến lên phía trước.
+    # Trả lại 0.052 (giá trị gốc, đã từng hội tụ thật trong log) — đổi "đứng
+    # thẳng tuyệt đối" lấy "thực sự đi tới được".
+    angular_command_deadband_rad: 0.04
+    distance_tolerance_m: 0.025
+    lateral_tolerance_m: 0.035
+    yaw_tolerance_rad: 0.052
+    settle_time_s: 1.0
+    # Active commissioning only. Dry-run evaluates the same state machine
+    # without creating a Twist publisher.
+    pulse_duration_s: 0.25
+    post_pulse_settle_s: 0.45
+    observation_samples: 3
+    observation_timeout_s: 2.00
+    odom_topic: /odom
+    odom_timeout_s: 0.25
+    guard_status_timeout_s: 0.30
+    safe_command_match_tolerance: 0.005
+    minimum_odom_translation_response_m: 0.010
+    minimum_odom_yaw_response_rad: 0.010
+    opposite_direction_odom_threshold_m: 0.015
+    opposite_direction_odom_threshold_rad: 0.020
+    control_state_timeout_s: 0.50
+    mux_state_timeout_s: 0.50
+    max_total_translation_m: 0.10
+    max_total_rotation_rad: 0.35
+    max_pulses: 6
+    max_nonprogress_pulses: 2
+    max_no_odom_response_pulses: 2
+    maximum_error_regression: 0.03
+    minimum_translation_progress_m: 0.010
+    minimum_yaw_progress_rad: 0.015

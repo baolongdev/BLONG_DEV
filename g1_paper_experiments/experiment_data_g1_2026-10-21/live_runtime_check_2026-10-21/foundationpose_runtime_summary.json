@@ -1,0 +1,101 @@
+{
+  "trial_class": "perception_runtime_diagnostic_only",
+  "not_a_robot_approach_trial": true,
+  "robot_or_arm_commands_sent": false,
+  "session_state": "tracking",
+  "arrangement_count": 1,
+  "pose_samples": 31,
+  "all_samples_pose_valid": true,
+  "span_s": 24.2357759475708,
+  "first_epoch_s": 1792582585.8150957,
+  "last_epoch_s": 1792582610.0508716,
+  "exact_rgb_depth_source_id_matches": 31,
+  "metrics": {
+    "pipeline_fps": {
+      "n": 30,
+      "mean": 2.262050384809277,
+      "median": 2.281412590442083,
+      "p95_nearest_rank": 2.4099815165201757,
+      "min": 2.0550863800341928,
+      "max": 2.4286666537021624
+    },
+    "cycle_compute_ms": {
+      "n": 31,
+      "mean": 443.55480074192457,
+      "median": 431.04033499992056,
+      "p95_nearest_rank": 590.5087159999312,
+      "min": 354.21669000004385,
+      "max": 591.8489709999903
+    },
+    "yolo_inference_ms": {
+      "n": 31,
+      "mean": 80.49769893550034,
+      "median": 72.99764200001846,
+      "p95_nearest_rank": 122.82790100005059,
+      "min": 50.59292400005688,
+      "max": 130.1145219999853
+    },
+    "track_inference_ms": {
+      "n": 31,
+      "mean": 323.30151432256565,
+      "median": 300.3710529999353,
+      "p95_nearest_rank": 455.66767200000413,
+      "min": 234.86542899991036,
+      "max": 455.66767200000413
+    },
+    "pose_age_ms": {
+      "n": 31,
+      "mean": 0,
+      "median": 0,
+      "p95_nearest_rank": 0,
+      "min": 0,
+      "max": 0
+    },
+    "yolo_confidence": {
+      "n": 30,
+      "mean": 0.929241806268692,
+      "median": 0.9274451732635498,
+      "p95_nearest_rank": 0.9501099586486816,
+      "min": 0.9148476123809814,
+      "max": 0.9502205848693848
+    },
+    "yolo_cad_iou": {
+      "n": 30,
+      "mean": 0.7757005073738732,
+      "median": 0.7755082731132689,
+      "p95_nearest_rank": 0.7827232587950435,
+      "min": 0.7672377076333349,
+      "max": 0.7852845190767223
+    },
+    "projected_depth_coverage": {
+      "n": 31,
+      "mean": 0.9578349676746128,
+      "median": 0.9577445702388725,
+      "p95_nearest_rank": 0.9660053170539582,
+      "min": 0.9500313842291171,
+      "max": 0.9671499606144152
+    },
+    "projected_visible_fraction": {
+      "n": 31,
+      "mean": 1,
+      "median": 1,
+      "p95_nearest_rank": 1,
+      "min": 1,
+      "max": 1
+    }
+  },
+  "acquisition_status_poll": {
+    "start_request_status_epoch_s": 1792582530.8769038,
+    "first_observed_acquiring_epoch_s": 1792582549.7898245,
+    "first_observed_tracking_epoch_s": 1792582555.3398263,
+    "approx_start_to_first_observed_tracking_s": 24.4629225730896,
+    "poll_interval_s": 1,
+    "limitation": "polling-bounded live acquisition time; not an independent trial or publication-to-command latency"
+  },
+  "limits": [
+    "31 status-file snapshots from one stationary arrangement are temporally correlated, not 31 independent trials.",
+    "Worker-reported pose_age_ms is 0 for every row; it is not pose age at a readiness decision or robot command.",
+    "No independent reference pose was available, so no accuracy or calibrated uncertainty is measured.",
+    "cycle_compute_ms, YOLO inference, tracking inference and pipeline_fps are perception-worker timings only; no downstream decision, planning or command latency."
+  ]
+}

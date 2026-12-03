@@ -1,0 +1,10 @@
+{
+  "status_samples": 48,
+  "valid_samples": 48,
+  "reasons": [
+    "OK"
+  ],
+  "reprojection_error_px_median": 0.5853806031901287,
+  "minimum_tag_edge_px_median": 89.56003573022959,
+  "robot_commands": 0
+}

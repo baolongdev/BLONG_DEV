@@ -1,0 +1,27 @@
+[Unit]
+Description=Warm-model FoundationPose DDS supervisor
+Wants=network-online.target realsense-rgbd.service
+After=network-online.target realsense-rgbd.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=unitree
+Group=unitree
+WorkingDirectory=/home/unitree/unitreeg1_ws
+RuntimeDirectory=foundationpose
+RuntimeDirectoryMode=0750
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/default/foundationpose
+ExecStart=/home/unitree/unitreeg1_ws/.venvs/foundationpose-jp5/bin/python /home/unitree/unitreeg1_ws/scripts/foundationpose_service.py
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=20
+KillMode=control-group
+KillSignal=SIGINT
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

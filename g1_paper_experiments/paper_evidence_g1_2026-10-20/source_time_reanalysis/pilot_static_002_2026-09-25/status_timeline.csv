@@ -1,0 +1,40 @@
+record_timestamp_ns,time_from_first_status_s,phase,model_state,session_state,pose_valid,tracking_state,state_reason,last_error,pose_age_ms,yolo_confidence,yolo_cad_iou,last_yolo_result,interval_until_next_status_s
+1790333305166570330,0.0,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.504617524
+1790333305671187854,0.504617524,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.503063568
+1790333306174251422,1.007681092,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.503975512
+1790333306678226934,1.511656604,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.504867563
+1790333307183094497,2.016524167,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.506010788
+1790333307689105285,2.522534955,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.5060734
+1790333308195178685,3.028608355,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.501956745
+1790333308697135430,3.5305651,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.50901252
+1790333309206147950,4.03957762,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.49930492
+1790333309705452870,4.53888254,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.505563961
+1790333310211016831,5.044446501,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.509271732
+1790333310720288563,5.553718233,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.500325702
+1790333311220614265,6.054043935,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.505266174
+1790333311725880439,6.559310109,static,warm,reacquiring,False,reacquiring,detector candidate appeared,,916.6905429992767,0.9550119042396545,0.4449069641593473,detected,0.50442542
+1790333312230305859,7.063735529,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9538160562515259,0.3895015438906043,detected,0.503275934
+1790333312733581793,7.567011463,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9544448256492615,0.4359674151263284,detected,0.509693415
+1790333313243275208,8.076704878,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9542160630226135,0.4433238873145524,detected,0.499351855
+1790333313742627063,8.576056733,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9542949795722961,0.43647277996274064,detected,0.504035479
+1790333314246662542,9.080092212,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9545634388923645,0.43723788564547605,detected,0.503652548
+1790333314750315090,9.58374476,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9548847675323486,0.4346174491102027,detected,0.504102543
+1790333315254417633,10.087847303,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9544798135757446,0.43967839529197233,detected,0.508429499
+1790333315762847132,10.596276802,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9545029401779175,0.445234826739881,detected,0.500614145
+1790333316263461277,11.096890947,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9536446332931519,0.4423722491607609,detected,0.504918059
+1790333316768379336,11.601809006,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9534946084022522,0.44188551072819154,detected,0.505801366
+1790333317274180702,12.107610372,static,warm,tracking,False,tracking,registration accepted,,0.0,0.9556602835655212,0.43337758234464446,detected,0.507443067
+1790333317781623769,12.615053439,static,warm,tracking,True,tracking,registration accepted,reset timed out waiting for the worker to re-register; publishing tracked pose again,0.0,0.955329418182373,0.435200461969972,detected,0.509750541
+1790333318291374310,13.12480398,static,warm,tracking,True,tracking,registration accepted,reset timed out waiting for the worker to re-register; publishing tracked pose again,0.0,0.9554495215415955,0.4469646430953969,detected,0.501709736
+1790333318793084046,13.626513716,static,warm,tracking,True,tracking,registration accepted,reset timed out waiting for the worker to re-register; publishing tracked pose again,0.0,0.9542960524559021,0.4348402602245887,detected,0.509440746
+1790333319302524792,14.135954462,static,warm,tracking,True,tracking,registration accepted,reset timed out waiting for the worker to re-register; publishing tracked pose again,0.0,0.9544260501861572,0.4392476904594225,detected,0.506735376
+1790333319809260168,14.642689838,static,warm,tracking,True,tracking,registration accepted,reset timed out waiting for the worker to re-register; publishing tracked pose again,0.0,0.9544437527656555,0.4371351040210509,detected,0.508542043
+1790333320317802211,15.151231881,static,warm,tracking,True,tracking,registration accepted,reset timed out waiting for the worker to re-register; publishing tracked pose again,0.0,0.9552214741706848,0.43640441970590677,detected,0.017067401
+1790333320334869612,15.168299282,static,warm,starting,False,,,reset timed out waiting for the worker to re-register; publishing tracked pose again,,,,,0.594723669
+1790333320929593281,15.763022951,static,warm,reacquiring,False,reacquiring,detector candidate appeared,reset timed out waiting for the worker to re-register; publishing tracked pose again,524.3069630005266,0.9546879529953003,0.43936818539861533,detected,0.503563063
+1790333321433156344,16.266586014,static,warm,reacquiring,False,reacquiring,detector candidate appeared,reset timed out waiting for the worker to re-register; publishing tracked pose again,524.3069630005266,0.9546879529953003,0.43936818539861533,detected,0.507019536
+1790333321940175880,16.77360555,static,warm,reacquiring,False,reacquiring,detector candidate appeared,reset timed out waiting for the worker to re-register; publishing tracked pose again,524.3069630005266,0.9546879529953003,0.43936818539861533,detected,0.505046073
+1790333322445221953,17.278651623,static,warm,reacquiring,False,reacquiring,detector candidate appeared,reset timed out waiting for the worker to re-register; publishing tracked pose again,524.3069630005266,0.9546879529953003,0.43936818539861533,detected,0.505442256
+1790333322950664209,17.784093879,static,warm,reacquiring,False,reacquiring,detector candidate appeared,reset timed out waiting for the worker to re-register; publishing tracked pose again,524.3069630005266,0.9546879529953003,0.43936818539861533,detected,0.50856136
+1790333323459225569,18.292655239,static,warm,reacquiring,False,reacquiring,detector candidate appeared,reset timed out waiting for the worker to re-register; publishing tracked pose again,524.3069630005266,0.9546879529953003,0.43936818539861533,detected,0.50852884
+1790333323967754409,18.801184079,static,warm,reacquiring,False,reacquiring,detector candidate appeared,reset timed out waiting for the worker to re-register; publishing tracked pose again,524.3069630005266,0.9546879529953003,0.43936818539861533,detected,0.0

@@ -1,0 +1,29 @@
+Huong dan in AprilTag
+=====================
+
+File:
+  apriltag_id0_carton_box.png          - tag thuan (nen in)
+  apriltag_id0_carton_box_print.png    - tag + nhan chu
+  ... tuong tu ID 1, 2, 3
+  apriltag_all_A4_print.png            - 4 tag tren 1 trang A4
+
+Cai dat in:
+  - Giay trang, mat mi (tranh loang)
+  - Scale: 100% / Actual size (KHONG fit-to-page)
+  - Trang A4: dung file apriltag_all_A4_print.png
+  - Muc tieu: canh ngoai hinh vuong DEN ~ 80 mm
+
+Kiem tra sau khi in:
+  - Do canh vuong den ngoai = ~80 mm
+  - Neu lech, cap nhat tag_size_m trong config/markers.yaml
+
+Gan:
+  ID 0 -> Thung carton
+  ID 1 -> Ban 1
+  ID 2 -> Ban 2
+  ID 3 -> Mat dat
+
+Luu y:
+  - De mat phang, khong nheo
+  - Co vien trang (quiet zone) xung quanh tag
+  - Tranh anh sang phan chieu / bong do

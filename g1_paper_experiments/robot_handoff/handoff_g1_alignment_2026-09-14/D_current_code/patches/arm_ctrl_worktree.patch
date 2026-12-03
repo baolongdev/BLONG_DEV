@@ -1,0 +1,28 @@
+diff --git a/arm_ctrl/joint_controller.py b/arm_ctrl/joint_controller.py
+index 2d010f1..21d6e35 100644
+--- a/arm_ctrl/joint_controller.py
++++ b/arm_ctrl/joint_controller.py
+@@ -406,6 +406,23 @@ class ArmJointController:
+                 self._weight_goal = 0.0
+             self._freeze_at_measured()
+             time.sleep(0.4)  # still publishing weight=0 + hold q
++            # Gói cuối phải tắt servo từng khớp; chỉ hạ weight của motor
++            # arm_sdk chưa đủ vì lệnh trước đó vẫn còn mode=1/kp/kd và robot
++            # có thể tiếp tục giữ lực sau khi dashboard đã báo Release.
++            with self._lock:
++                for mid in ARM_JOINT_IDS + WAIST_JOINT_IDS:
++                    mc = self._msg.motor_cmd[mid]
++                    mc.mode = 0
++                    mc.dq = 0.0
++                    mc.tau = 0.0
++                    mc.kp = 0.0
++                    mc.kd = 0.0
++                self._msg.motor_cmd[ARM_SDK_WEIGHT_JOINT].q = 0.0
++                self._msg.crc = self._crc.Crc(self._msg)
++                try:
++                    self._pub.Write(self._msg)
++                except Exception:
++                    pass
+             print("  arm_sdk released (weight=0). Stopping stream.")
+         elif not release:
+             # Keep stream? rare — still freeze

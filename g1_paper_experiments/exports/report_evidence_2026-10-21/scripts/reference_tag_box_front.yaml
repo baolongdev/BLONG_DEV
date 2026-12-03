@@ -1,0 +1,28 @@
+# Fiducial reference for the 355 x 235 x 145 mm box.
+#
+# Physical placement assumed by this transform:
+# - Tag 36h11 ID 0 is flat on the CENTER of the 355 x 145 mm vertical face.
+# - The measured outer black-square edge is 130.0 mm.
+# - Canonical box axes: +X along 355 mm to the right, +Y into/away from the
+#   tagged face across 235 mm, +Z upward along 145 mm.
+#
+# T_tag_box maps canonical box coordinates into the tag frame. With the tag
+# centered on the face, the box center is 117.5 mm behind the tag plane.
+# If the tag is not exactly centered, measure offsets and update translation.
+tag_id: 0
+family: tag36h11
+tag_size_m: 0.1300
+object_id: box_355x235x145_v1
+image_topic: /camera/aligned/color/image_raw
+camera_info_topic: /camera/aligned/camera_info
+tag_pose_topic: /experiment/reference/tag_pose
+box_pose_topic: /experiment/reference/box_pose
+status_topic: /experiment/reference/status
+minimum_tag_edge_px: 40.0
+maximum_reprojection_error_px: 2.0
+image_border_margin_px: 12.0
+tag_T_box:
+  - [1.0,  0.0, 0.0,  0.0]
+  - [0.0,  0.0, 1.0,  0.0]
+  - [0.0, -1.0, 0.0, -0.1175]
+  - [0.0,  0.0, 0.0,  1.0]

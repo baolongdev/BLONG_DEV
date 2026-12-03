@@ -1,0 +1,7 @@
+trial_id,condition,exact_source_pairs,translation_mean_mm,translation_p95_mm,rotation_mean_deg,rotation_p95_deg,mean_yolo_cad_iou,tracking_outcome,paper_use
+pilot_static_001,clear_static_view,66,9.0778,10.0625,0.5770,0.8799,0.8743,stable,pilot_descriptive
+pilot_static_002,image_boundary_failure,11,88.4290,90.0691,87.5148,87.8069,0.4381,reacquiring,failure_case_only
+pilot_static_003,restored_front_top_view,68,8.9386,9.8780,1.6650,1.9471,0.8503,stable,pilot_descriptive
+pilot_static_004,oblique_26.49_deg,70,8.2258,8.3882,0.9417,1.1194,0.5235,stable,pilot_descriptive
+pilot_static_005,right_partial_occlusion,70,11.0177,11.3539,1.0336,1.3029,0.5717,stable_detector_mostly_missed,pilot_descriptive
+

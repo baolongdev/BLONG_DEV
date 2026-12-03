@@ -1,0 +1,30 @@
+# Align the observed box into a calibrated graspability region.
+string profile
+float64 max_duration_s
+int32 max_primitives
+# "auto", "forward", "backward", "left", "right", "yaw_left", "yaw_right"
+string allowed_primitive
+bool allow_backward
+---
+bool success
+string final_state
+string message
+string profile
+float64 final_box_x_m
+float64 final_box_y_m
+float64 final_box_yaw_rad
+int32 primitives_executed
+---
+string state
+string primitive
+float64 box_x_m
+float64 box_y_m
+float64 box_yaw_rad
+float64 x_margin_m
+float64 y_margin_m
+float64 yaw_margin_rad
+float64 stable_time_s
+float64 command_vx
+float64 command_vy
+float64 command_wz
+int32 primitives_executed

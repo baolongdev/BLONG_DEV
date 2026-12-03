@@ -1,0 +1,10 @@
+{
+  "/global_costmap/global_costmap": {
+    "inflation_layer.enabled": false,
+    "inflation_layer.inflation_radius": 0.4
+  },
+  "/local_costmap/local_costmap": {
+    "inflation_layer.enabled": false,
+    "inflation_layer.inflation_radius": 0.4
+  }
+}

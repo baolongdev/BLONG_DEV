@@ -1,0 +1,25 @@
+{
+  "test_type": "same_camera_reference_stability_preflight",
+  "duration_s": 5.2806016360000285,
+  "status_samples": 76,
+  "valid_samples": 76,
+  "valid_fraction": 1.0,
+  "reason_counts": {
+    "OK": 76
+  },
+  "box_translation_mean_m": [
+    0.07702454522899804,
+    -0.15380500060501942,
+    0.7184668546917399
+  ],
+  "box_translation_std_mm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "minimum_tag_edge_px": 103.07764064044152,
+  "maximum_reprojection_error_px": 0.68840053989337,
+  "source_timestamp_first_ns": 1792494344317141191,
+  "source_timestamp_last_ns": 1792494349320917651,
+  "limitation": "Same onboard D435i reference; no independent ground truth."
+}

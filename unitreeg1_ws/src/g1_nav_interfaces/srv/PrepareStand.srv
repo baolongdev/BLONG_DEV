@@ -1,0 +1,6 @@
+---
+bool success
+int32 error_code
+int32 resulting_fsm
+int32[] transitions
+string message

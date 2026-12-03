@@ -1,0 +1,25 @@
+{
+  "GridBased": {
+    "status": 4,
+    "points": 7,
+    "length_m": 0.171,
+    "reverse_segments": 0
+  },
+  "AlignmentGrid": {
+    "status": 4,
+    "points": 7,
+    "length_m": 0.171,
+    "reverse_segments": 0
+  },
+  "planner_config": {
+    "GridBased.lattice_filepath": "/home/unitree/ACLAB_DEV/BLONG_DEV/unitreeg1_ws/install/g1_nav_bringup/share/g1_nav_bringup/lattices/g1_omni_5cm.json",
+    "AlignmentGrid.lattice_filepath": "/home/unitree/ACLAB_DEV/BLONG_DEV/unitreeg1_ws/install/g1_nav_bringup/share/g1_nav_bringup/lattices/g1_omni_5cm.json",
+    "GridBased.analytic_expansion_max_length": 0.0
+  },
+  "control": {
+    "ready": true,
+    "armed": true,
+    "bridge_state": "ready",
+    "fault": ""
+  }
+}

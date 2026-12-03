@@ -1,0 +1,37 @@
+{
+  "capture_type": "read_only_stationary_robot_feedback",
+  "no_robot_or_arm_commands_published": true,
+  "requested_duration_s": 20.0,
+  "actual_duration_s": 20.007360864,
+  "sample_period_ms": 50.0,
+  "host_start_time_ns": 1792575273351370111,
+  "host_end_time_ns": 1792575293358730975,
+  "sampled_rows_by_file": {
+    "lowstate_imu.csv": 1,
+    "lowstate_motors.csv": 35,
+    "secondary_imu.csv": 1,
+    "dex3_motors.csv": 0,
+    "dog_odom.csv": 1,
+    "cmd_vel.csv": 261,
+    "safety.csv": 355,
+    "fp_status.csv": 39,
+    "fp_pose.csv": 46
+  },
+  "topics": [
+    "/lf/lowstate",
+    "/lf/secondary_imu",
+    "/lf/dex3/left/state",
+    "/lf/dex3/right/state",
+    "/dog_odom",
+    "/cmd_vel_safe",
+    "/g1/safety/status",
+    "/foundationpose/status",
+    "/foundationpose/pose"
+  ],
+  "timestamp_note": "host receive timestamps are UNIX wall time; LowState tick is preserved. Confirm host/source clock alignment before precise cross-device latency claims.",
+  "limitations": [
+    "This is a short static feedback capture, not an approach or grasp trial.",
+    "Motor array indices are preserved as reported; no joint-name map is inferred here.",
+    "Samples are thinned to the requested receive-time period and are not independent trials."
+  ]
+}

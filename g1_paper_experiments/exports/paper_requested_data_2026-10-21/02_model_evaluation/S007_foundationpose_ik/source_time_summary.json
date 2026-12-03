@@ -1,0 +1,124 @@
+{
+  "trial_id": "pilot_static_007_2026-10-20",
+  "source_bag": "/home/unitree/ACLAB_DEV/BLONG_DEV/g1_paper_experiments/experiment_data_g1_2026-10-20/pilot_static_007_2026-10-20/rosbag",
+  "pairing_method": "nearest RGB source timestamp; no interpolation",
+  "phase_assignment": "RGB source timestamp relative to first DDS phase marker",
+  "event_starts_ns": {},
+  "max_source_skew_ms": 33.0,
+  "foundationpose_pose_valid_messages": 112,
+  "reference_valid_messages": 450,
+  "paired_samples": 112,
+  "rejected": {},
+  "exact_same_source_samples": 112,
+  "record_pair_gap_ms": {
+    "n": 112,
+    "mean": 482.16042033928574,
+    "median": 461.0438335,
+    "p95": 588.5275376999999,
+    "min": 313.102627,
+    "max": 2352.1734
+  },
+  "fp_record_minus_source_ms": {
+    "n": 112,
+    "mean": 596.2431414285713,
+    "median": 576.507977,
+    "p95": 717.3134421,
+    "min": 416.983981,
+    "max": 2466.999147
+  },
+  "reference_record_minus_source_ms": {
+    "n": 112,
+    "mean": 114.0827210892857,
+    "median": 112.0486735,
+    "p95": 131.25664569999998,
+    "min": 100.491966,
+    "max": 139.990394
+  },
+  "phases": {
+    "static": {
+      "paired_samples": 112,
+      "translation_error_mm": {
+        "n": 112,
+        "mean": 6.68733791898053,
+        "median": 6.656878322621298,
+        "p95": 7.010624315962561,
+        "min": 6.376830049059731,
+        "max": 7.167155188494314
+      },
+      "rotation_error_raw_deg": {
+        "n": 112,
+        "mean": 1.058921308973384,
+        "median": 1.058554438423134,
+        "p95": 1.0934577519529796,
+        "min": 1.0054689846448106,
+        "max": 1.1156978692338684
+      },
+      "rotation_error_box_symmetry_deg": {
+        "n": 112,
+        "mean": 1.058921308973384,
+        "median": 1.058554438423134,
+        "p95": 1.0934577519529796,
+        "min": 1.0054689846448106,
+        "max": 1.1156978692338684
+      },
+      "last_status_valid_at_pose_record": {
+        "n": 109,
+        "translation_error_mm": {
+          "n": 109,
+          "mean": 6.6779435489693615,
+          "median": 6.6528089760538025,
+          "p95": 7.003717139075718,
+          "min": 6.376830049059731,
+          "max": 7.167155188494314
+        },
+        "rotation_error_raw_deg": {
+          "n": 109,
+          "mean": 1.0601861031988036,
+          "median": 1.059116157467508,
+          "p95": 1.0936925138600295,
+          "min": 1.0089190144843698,
+          "max": 1.1156978692338684
+        },
+        "status_age_ms": {
+          "n": 109,
+          "mean": 284.7963338807339,
+          "median": 303.374094,
+          "p95": 506.7815588,
+          "min": 0.009761,
+          "max": 512.189756
+        }
+      },
+      "yolo_cad_iou": {
+        "n": 112,
+        "mean": 0.7619603745532401,
+        "median": 0.7619912884112405,
+        "p95": 0.7664465279689914,
+        "min": 0.7532651543846359,
+        "max": 0.7682062509648716
+      }
+    }
+  },
+  "reference_reason_counts": {
+    "OK": 450
+  },
+  "limitation": "AprilTag and FoundationPose share the same RealSense; the reference is not independent-sensor ground truth. Frame samples within one trial are correlated.",
+  "status_pose_valid_counts": {
+    "False": 95,
+    "True": 58
+  },
+  "status_tracking_state_counts": {
+    "None": 51,
+    "acquiring": 23,
+    "tracking": 79
+  },
+  "status_by_phase": {
+    "static": {
+      "n": 153,
+      "pose_valid_counts": {
+        "False": 95,
+        "True": 58
+      },
+      "invalid_duration_s_from_status_intervals": 46.575344034000004
+    }
+  }
+}

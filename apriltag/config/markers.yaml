@@ -1,0 +1,44 @@
+# AprilTag marker → object mapping
+# Family mặc định: tag36h11 (phổ biến, OpenCV DICT_APRILTAG_36h11)
+# Kích thước tag_size_m: cạnh ngoài (m) — đo thực tế và cập nhật khi in tag.
+
+family: tag36h11
+default_tag_size_m: 0.08
+
+markers:
+  0:
+    name: "carton_box"
+    label_vi: "Thùng carton"
+    label_en: "Carton box"
+    kind: object          # vật thể di chuyển được
+    color: [0, 165, 255]  # BGR — cam
+    tag_size_m: 0.08
+    # Bbox từ TÂM tag — 6 hướng (mét): -X +X -Y +Y -Z +Z
+    #   X− trái | X+ phải | Y− lên | Y+ xuống | Z− vào thùng | Z+ về camera
+    # Đã calibrate thùng ID0: tổng X=12 · Y=16 · Z=10 cm
+    #   ±X 6/6 · −Y 12 / +Y 4 · −Z 10 / +Z 0
+    bbox_extents_m: [0.06, 0.06, 0.12, 0.04, 0.10, 0.0]
+
+  1:
+    name: "table_1"
+    label_vi: "Bàn 1"
+    label_en: "Table 1"
+    kind: surface         # bề mặt cố định / bán cố định
+    color: [0, 255, 0]    # xanh lá
+    tag_size_m: 0.08
+
+  2:
+    name: "table_2"
+    label_vi: "Bàn 2"
+    label_en: "Table 2"
+    kind: surface
+    color: [255, 128, 0]  # xanh dương nhạt
+    tag_size_m: 0.08
+
+  3:
+    name: "ground"
+    label_vi: "Mặt đất"
+    label_en: "Ground"
+    kind: reference       # mốc tham chiếu không gian
+    color: [200, 200, 200]
+    tag_size_m: 0.08

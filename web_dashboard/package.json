@@ -1,0 +1,18 @@
+{
+  "name": "g1-web-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "G1 sensor dashboard — Flask backend (python3) + Next.js frontend. Backend cần iface robot (mặc định eth1, tự fallback interface đang UP).",
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "python3 backend/server.py eth1 --port 8080",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "install:all": "npm install && npm install --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "test": "python3 -m pytest backend/tests -q && npm run test:run --prefix frontend",
+    "start": "npm run build --prefix frontend && python3 backend/server.py eth1 --port 8080"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

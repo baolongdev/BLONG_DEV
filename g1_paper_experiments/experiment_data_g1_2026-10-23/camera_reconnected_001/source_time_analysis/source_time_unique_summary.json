@@ -1,0 +1,59 @@
+{
+  "source_pairs_csv": "/home/unitree/ACLAB_DEV/BLONG_DEV/g1_paper_experiments/experiment_data_g1_2026-10-23/camera_reconnected_001/source_time_analysis/source_time_pairs.csv",
+  "selection": "one row per FP RGB source timestamp; earliest FP bag record retained",
+  "input_pair_rows": 113,
+  "unique_source_frames": 112,
+  "duplicate_source_ids": {
+    "1792724168402767047": 2
+  },
+  "all_selected_exact_source_match": true,
+  "translation_error_mm": {
+    "n": 112,
+    "mean": 7.40567905654912,
+    "median": 7.05240319532293,
+    "p95": 8.671562940102836,
+    "min": 6.3238143187585525,
+    "max": 8.826194156557168
+  },
+  "rotation_error_raw_deg": {
+    "n": 112,
+    "mean": 1.6076761224432043,
+    "median": 1.6059869376415958,
+    "p95": 1.946885457784924,
+    "min": 1.1159374715586927,
+    "max": 1.9973092366125258
+  },
+  "rotation_error_box_symmetry_deg": {
+    "n": 112,
+    "mean": 1.6076761224432043,
+    "median": 1.6059869376415958,
+    "p95": 1.946885457784924,
+    "min": 1.1159374715586927,
+    "max": 1.9973092366125258
+  },
+  "yolo_cad_iou": {
+    "n": 112,
+    "mean": 0.7875176450124378,
+    "median": 0.7874897542906927,
+    "p95": 0.7919358850404904,
+    "min": 0.7817354973845447,
+    "max": 0.7964994481111887
+  },
+  "fp_record_minus_source_ms": {
+    "n": 112,
+    "mean": 585.3846496428571,
+    "median": 577.1088465,
+    "p95": 697.2443096999999,
+    "min": 420.15397,
+    "max": 811.252182
+  },
+  "reference_record_minus_source_ms": {
+    "n": 112,
+    "mean": 125.55689816071428,
+    "median": 124.503097,
+    "p95": 141.5781509,
+    "min": 109.527262,
+    "max": 157.449327
+  },
+  "limitation": "One stationary same-camera recording, not independent physical trials."
+}

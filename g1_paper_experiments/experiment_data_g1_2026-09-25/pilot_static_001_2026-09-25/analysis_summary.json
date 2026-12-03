@@ -1,0 +1,171 @@
+{
+  "bag": "/home/unitree/ACLAB_DEV/BLONG_DEV/experiment_data_g1_2026-09-25/pilot_static_001_2026-09-25",
+  "reference_scope": "same-camera algorithmically independent AprilTag reference; not independent-sensor ground truth",
+  "pairing": {
+    "method": "nearest rosbag record timestamp",
+    "maximum_allowed_gap_ms": 150.0,
+    "foundationpose_valid_messages": 69,
+    "reference_valid_messages": 113,
+    "paired_samples": 69,
+    "pair_gap_ms": {
+      "count": 69,
+      "mean": 45.04653336345286,
+      "median": 44.46244239807129,
+      "p95": 82.86323547363281,
+      "min": 0.018358230590820312,
+      "max": 91.04561805725098
+    }
+  },
+  "reference_status_reasons": {
+    "OK": 113
+  },
+  "pose_error": {
+    "translation_mm": {
+      "count": 69,
+      "mean": 8.836468431586955,
+      "median": 8.595467402973236,
+      "p95": 10.020611488652056,
+      "min": 7.574645238891634,
+      "max": 10.06897955059341
+    },
+    "translation_x_mm": {
+      "count": 69,
+      "mean": -7.5041641506426595,
+      "median": -7.473405376572088,
+      "p95": -6.931385569408419,
+      "min": -7.979456757919325,
+      "max": -6.83546418340842
+    },
+    "translation_y_mm": {
+      "count": 69,
+      "mean": -1.9913661108738783,
+      "median": -2.0061723615250187,
+      "p95": -1.7361725547062001,
+      "min": -2.305829093643394,
+      "max": -1.2451737752180865
+    },
+    "translation_z_mm": {
+      "count": 69,
+      "mean": -3.9745852208335726,
+      "median": -3.1168748424519332,
+      "p95": -2.545141307498544,
+      "min": -6.453783082947306,
+      "max": -0.2997746772812615
+    },
+    "rotation_raw_deg": {
+      "count": 69,
+      "mean": 0.6273838673644604,
+      "median": 0.6001041963968113,
+      "p95": 0.9285992353456044,
+      "min": 0.20905834273638438,
+      "max": 0.9868846425639463
+    },
+    "rotation_box_symmetry_deg": {
+      "count": 69,
+      "mean": 0.6273838673644604,
+      "median": 0.6001041963968113,
+      "p95": 0.9285992353456044,
+      "min": 0.20905834273638438,
+      "max": 0.9868846425639463
+    }
+  },
+  "static_repeatability": {
+    "foundationpose_translation_std_xyz_mm": [
+      0.11287156954602989,
+      0.07387890569947113,
+      0.1343290773002114
+    ],
+    "reference_translation_std_xyz_mm": [
+      0.27588825855527144,
+      0.1893116646565261,
+      1.595314730174423
+    ]
+  },
+  "health": {
+    "yolo_confidence": {
+      "count": 69,
+      "mean": 0.949886887833692,
+      "median": 0.9563595056533813,
+      "p95": 0.9575796604156495,
+      "min": 0.8887132406234741,
+      "max": 0.9579471349716187
+    },
+    "yolo_cad_iou": {
+      "count": 69,
+      "mean": 0.8742602201255448,
+      "median": 0.8742920688785454,
+      "p95": 0.8773455312840828,
+      "min": 0.8682676481346013,
+      "max": 0.8783911490146364
+    },
+    "projected_visible_fraction": {
+      "count": 69,
+      "mean": 1.0,
+      "median": 1.0,
+      "p95": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "projected_depth_coverage": {
+      "count": 69,
+      "mean": 0.9920753193852812,
+      "median": 0.9920139256436493,
+      "p95": 0.992947281503973,
+      "min": 0.9905170281190732,
+      "max": 0.9934026836940258
+    },
+    "translation_speed_mps": {
+      "count": 69,
+      "mean": 0.0008293634268822531,
+      "median": 0.0007025157380486006,
+      "p95": 0.001542471166936383,
+      "min": 0.00023592509375763832,
+      "max": 0.002187930129105526
+    },
+    "rotation_speed_degps": {
+      "count": 69,
+      "mean": 0.7469041141950746,
+      "median": 0.7215683837299713,
+      "p95": 1.2321709191620416,
+      "min": 0.4260227927317748,
+      "max": 1.3336163525419882
+    },
+    "cycle_compute_ms": {
+      "count": 69,
+      "mean": 277.7998790435062,
+      "median": 268.8233159997253,
+      "p95": 354.6798269997452,
+      "min": 220.09726699980092,
+      "max": 400.23341400046775
+    },
+    "pipeline_fps": {
+      "count": 69,
+      "mean": 3.547952113389557,
+      "median": 3.5918258463817043,
+      "p95": 3.860982311797854,
+      "min": 2.7671672396855844,
+      "max": 3.9338591297387797
+    },
+    "reference_reprojection_error_px": {
+      "count": 69,
+      "mean": 0.24022448073789868,
+      "median": 0.24730767261479925,
+      "p95": 0.5144085857225157,
+      "min": 0.005810430481199176,
+      "max": 0.5282684675860924
+    },
+    "reference_minimum_tag_edge_px": {
+      "count": 69,
+      "mean": 91.00538655268006,
+      "median": 91.0,
+      "p95": 91.67878707749138,
+      "min": 90.47098982546837,
+      "max": 91.67878707749138
+    }
+  },
+  "limitations": [
+    "This single static trial is a pipeline validation, not a statistical result.",
+    "Pairing uses DDS/rosbag receive times because FoundationPose does not publish the RGB source timestamp.",
+    "Palm-target error is not computed until the final grasp-target transforms are locked."
+  ]
+}

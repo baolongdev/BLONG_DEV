@@ -1,0 +1,21 @@
+{
+  "/controller_server": {
+    "goal_checker.xy_goal_tolerance": 0.02
+  },
+  "/planner_server": {
+    "GridBased.tolerance": 0.02
+  },
+  "/global_costmap/global_costmap": {
+    "footprint": "[[0.1, 0.25], [-0.25, 0.25], [-0.25, -0.25], [0.1, -0.25]]",
+    "inflation_layer.inflation_radius": 0.05
+  },
+  "/local_costmap/local_costmap": {
+    "footprint": "[[0.1, 0.25], [-0.25, 0.25], [-0.25, -0.25], [0.1, -0.25]]",
+    "inflation_layer.inflation_radius": 0.05
+  },
+  "front_lidar_after_profile": {
+    "scans": 20,
+    "points_within_60cm_front_50cm_width": 0,
+    "nearest_10_xyz": []
+  }
+}

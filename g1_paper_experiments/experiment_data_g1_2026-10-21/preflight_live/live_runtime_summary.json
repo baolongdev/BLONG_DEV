@@ -1,0 +1,28 @@
+{
+  "source_to_subscriber_receive_ms": {
+    "n": 5,
+    "median": 620.5027103424072,
+    "p95_nearest_rank": 647.0201015472412
+  },
+  "cycle_compute_ms": {
+    "n": 5,
+    "median": 416.8935130001046,
+    "p95_nearest_rank": 434.26860199997463
+  },
+  "yolo_inference_ms": {
+    "n": 5,
+    "median": 69.97057399985351,
+    "p95_nearest_rank": 100.11938800016651
+  },
+  "track_inference_ms": {
+    "n": 5,
+    "median": 308.5803849999138,
+    "p95_nearest_rank": 347.6330370001506
+  },
+  "pipeline_fps": {
+    "n": 5,
+    "median": 2.510955432907274,
+    "p95_nearest_rank": 2.5847376574183913
+  },
+  "note": "5 retained, temporally correlated samples from one live preflight snapshot; nearest-rank p95. Source-to-receive uses publisher/source and local subscriber system clocks; verify clock sync before paper reporting. This does not include downstream pose-error model, candidate generation/scoring, readiness decision, or command dispatch."
+}

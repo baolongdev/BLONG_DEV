@@ -1,0 +1,18 @@
+{
+  "bag": "/home/unitree/ACLAB_DEV/BLONG_DEV/g1_paper_experiments/experiment_data_g1_2026-10-20/pilot_static_007_2026-10-20/rosbag",
+  "safe_velocity_command_samples": 1525,
+  "nonzero_safe_velocity_command_samples": 0,
+  "maximum_linear_component_m_s": 0.0,
+  "maximum_angular_component_rad_s": 0.0,
+  "odometry": {
+    "/odom": {
+      "samples": 3873,
+      "maximum_displacement_from_first_m": 0.0007075912520539683,
+      "final_displacement_from_first_m": 0.0004575964285108495
+    },
+    "/dog_odom": {
+      "samples": 0
+    }
+  },
+  "limitation": "Odometry is not independent proof of physical immobility."
+}

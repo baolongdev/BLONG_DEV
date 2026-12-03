@@ -1,0 +1,24 @@
+g1_graph_inspector:
+  ros__parameters:
+    duration_s: 30.0
+    output_path: /tmp/g1_ros2_inspection.json
+    topics:
+      - /dog_odom
+      - /unitree/slam_mapping/odom
+      - /unitree/slam_mapping/points
+      - /unitree/slam_relocation/odom
+      - /utlidar/cloud_livox_mid360
+      - /utlidar/imu_livox_mid360
+      - /collision_clouds
+      - /gridmap
+      - /planner_map
+      - /global_map
+      - /tf
+      - /tf_static
+      - /sportmodestate
+      - /api/sport/request
+      - /api/sport/response
+      - /api/slam_operate/request
+      - /api/slam_operate/response
+    # Omitted or empty service/action selections include every discovered
+    # endpoint of that kind.

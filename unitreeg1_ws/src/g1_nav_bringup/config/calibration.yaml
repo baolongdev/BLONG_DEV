@@ -1,0 +1,25 @@
+# Phase 6 traceability record. This file is deliberately not consumed by a
+# launch until H4 produces measured values and `status` becomes `accepted`.
+geometry_contract: polygon_footprint_v1
+status: unmeasured
+report: ""
+measurements:
+  useful_forward_velocity_mps: null
+  useful_lateral_velocity_mps: null
+  useful_yaw_velocity_radps: null
+  max_acceleration_mps2: null
+  max_deceleration_mps2: null
+  max_yaw_acceleration_radps2: null
+  max_yaw_deceleration_radps2: null
+  command_delay_s: null
+  physical_stop_distance_m: null
+  protective_stop_radius_m: null
+  forward_deadband_mps: null
+  lateral_deadband_mps: null
+  yaw_deadband_radps: null
+applications:
+  velocity_smoother: [max_velocity, min_velocity, max_accel, max_decel]
+  velocity_guard: [max_velocity_x, max_velocity_y, max_velocity_yaw]
+  robot_interface: [max_velocity_x, max_velocity_y, max_velocity_yaw, command_timeout_s]
+  collision_monitor: [ProtectiveStop.radius]
+  mppi: [vx_max, vy_max, wz_max, VelocityDeadbandCritic]

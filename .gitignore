@@ -1,0 +1,37 @@
+# Dependencies and generated output
+node_modules/
+.next/
+.turbo/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+/unitreeg1_ws/build/
+/unitreeg1_ws/install/
+/unitreeg1_ws/log/build_*/
+/unitreeg1_ws/log/test_*/
+/unitreeg1_ws/log/latest*
+/log/
+/web_dashboard/.worktrees/
+/web_dashboard/.claude/worktrees/
+.DS_Store
+
+# Machine-local credentials and runtime state
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+/web_dashboard/backend/xiaozhi/*.sqlite3*
+
+# Downloadable research and recording assets
+/g1_paper_experiments/**/*.db3
+/g1_paper_experiments/robot_handoff/g1_alignment_E_logs_2026-09-14.tar.gz
+/g1_paper_experiments/exports/G1_MEASUREMENTS_2026-10-23.zip
+/web_dashboard/recordings/

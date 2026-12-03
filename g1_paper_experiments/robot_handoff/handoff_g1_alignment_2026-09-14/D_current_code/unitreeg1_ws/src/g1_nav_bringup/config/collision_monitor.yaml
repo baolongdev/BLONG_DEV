@@ -1,0 +1,34 @@
+# Humble Collision Monitor uses max_points, not the Iron+ min_points name.
+# forward_sector_v1 commissioning geometry for raised arms and payload.
+collision_monitor:
+  ros__parameters:
+    use_sim_time: false
+    base_frame_id: base_footprint
+    odom_frame_id: odom
+    cmd_vel_in_topic: /cmd_vel_selected
+    # The downstream g1_velocity_guard owns /cmd_vel_safe and fails closed when
+    # cloud/TF health is absent. Collision Monitor alone passes through when a
+    # source is ignored on Humble.
+    cmd_vel_out_topic: /cmd_vel_collision_filtered
+    transform_tolerance: 0.20
+    source_timeout: 0.35
+    base_shift_correction: true
+    stop_pub_timeout: 1.0
+    polygons: [ProtectiveStop]
+    ProtectiveStop:
+      type: circle
+      # The monitor consumes the filtered cloud; rear points are no longer
+      # self-masked, while the forward mask ends at 0.50 m.
+      radius: 0.35
+      action_type: stop
+      max_points: 2
+      visualize: true
+      polygon_pub_topic: /g1/safety/protective_stop_zone
+      enabled: true
+    observation_sources: [livox]
+    livox:
+      type: pointcloud
+      topic: /g1/safety/livox_points
+      min_height: 0.1  # PROVISIONAL: inspect floor and self returns.
+      max_height: 1.80
+      enabled: true

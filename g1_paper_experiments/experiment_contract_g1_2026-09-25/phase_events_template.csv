@@ -1,0 +1,1 @@
+trial_id,event_index,timestamp_ns,phase,event_type,state,reason_code,source_pose_timestamp_ns,pose_age_ms,command_vx_mps,command_vy_mps,command_wz_radps,mux_source,guard_ready,arm_state,hand_state,detail

@@ -1,0 +1,40 @@
+{
+  "costmaps": {
+    "/global_costmap/costmap_raw": {
+      "samples": 4,
+      "soft_1_199": 0,
+      "yellow_200_252": 676,
+      "inscribed_253": 4665,
+      "obstacle_254": 2945
+    },
+    "/local_costmap/costmap_raw": {
+      "samples": 9,
+      "soft_1_199": 0,
+      "yellow_200_252": 297,
+      "inscribed_253": 1723,
+      "obstacle_254": 1252
+    }
+  },
+  "footprints": {
+    "/local_costmap/published_footprint": [
+      0.37,
+      0.57,
+      0.37,
+      0.57
+    ],
+    "/global_costmap/published_footprint": [
+      0.37,
+      0.57,
+      0.37,
+      0.57
+    ]
+  },
+  "control": {
+    "ready": true,
+    "armed": true,
+    "fsm_id": 500,
+    "owner": "ai",
+    "bridge_state": "stopped",
+    "fault": ""
+  }
+}

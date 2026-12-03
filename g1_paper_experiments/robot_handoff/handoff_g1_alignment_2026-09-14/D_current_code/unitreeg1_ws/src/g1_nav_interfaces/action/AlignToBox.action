@@ -1,0 +1,20 @@
+# Goal: horizontal base-center to FoundationPose object-center distance.
+float64 object_center_distance_m
+float64 max_duration_s
+---
+bool success
+string final_state
+string message
+float64 final_distance_error_m
+float64 final_lateral_error_m
+float64 final_yaw_error_rad
+---
+string state
+string selected_face
+float64 object_distance_m
+float64 distance_error_m
+float64 lateral_error_m
+float64 yaw_error_rad
+float64 command_vx
+float64 command_vy
+float64 command_wz

@@ -1,0 +1,42 @@
+{
+  "bag_dir": "/home/unitree/ACLAB_DEV/BLONG_DEV/g1_paper_experiments/experiment_data_g1_2026-10-23/rgbd_tracking_capture_001_2026-10-23",
+  "unique_pose_source_frames": 92,
+  "pose_valid_frames": 92,
+  "pose_valid_fraction": 1.0,
+  "distinct_rgb_depth_frame_id_pairs": 92,
+  "rgb_depth_frame_ids_equal_fraction": 1.0,
+  "tracking_states": [
+    "tracking"
+  ],
+  "source_to_bag_record_ms_p50": 53.435709,
+  "source_to_bag_record_ms_p95_nearest_rank": 101.068129,
+  "cycle_compute_ms_p50": 363.3480989999498,
+  "cycle_compute_ms_p95_nearest_rank": 450.6037650003236,
+  "translation_camera_frame_median_m": {
+    "x_camera_m": 0.12068520499999999,
+    "y_camera_m": -0.05089592005,
+    "z_camera_m": 0.6884940865
+  },
+  "translation_camera_frame_std_m": {
+    "x_camera_m": 0.007013654610805142,
+    "y_camera_m": 0.0011681011048296182,
+    "z_camera_m": 0.0019512910366537265
+  },
+  "rotation_deviation_from_medoid_deg_p50": 1.2862142667600729,
+  "rotation_deviation_from_medoid_deg_p95_nearest_rank": 2.6311991564752018,
+  "health_signal_medians": {
+    "visible_fraction": 1.0,
+    "depth_coverage": 0.982857487861957,
+    "yolo_cad_iou": 0.7390100593545672,
+    "yolo_confidence": 0.8178079426288605,
+    "pose_age_ms": 0.0,
+    "pipeline_fps": 2.7592396814638374
+  },
+  "interpretation_limits": [
+    "Static repeatability in camera coordinates only; no independent reference pose was recorded in this capture.",
+    "Source-to-bag-record delay is not sensor-to-decision or command latency.",
+    "Health metrics and pose stability do not establish calibrated uncertainty or physical approach success.",
+    "Rotation dispersion is ordinary SO(3) geodesic dispersion; no object symmetry quotient is applied."
+  ],
+  "source_csv": "/home/unitree/ACLAB_DEV/BLONG_DEV/g1_paper_experiments/experiment_data_g1_2026-10-23/rgbd_tracking_capture_001_2026-10-23/POSE_ANALYSIS_source_samples.csv"
+}

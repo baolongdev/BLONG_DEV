@@ -1,0 +1,8 @@
+string filename
+geometry_msgs/Pose initial_pose
+---
+bool success
+int32 error_code
+string resolved_path
+string message
+

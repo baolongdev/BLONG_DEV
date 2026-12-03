@@ -1,0 +1,348 @@
+# ROS 2 Humble parameters. Geometry and motion limits are commissioning values,
+# not validated robot limits. Nav2 launch defaults to autostart=false, and the
+# robot velocity bridge remains gated by enable_velocity_commands.
+
+bt_navigator:
+  ros__parameters:
+    use_sim_time: false
+    global_frame: map
+    robot_base_frame: base_footprint
+    odom_topic: /odom
+    bt_loop_duration: 50
+    default_server_timeout: 200
+    wait_for_service_timeout: 1000
+    plugin_lib_names:
+      - nav2_compute_path_to_pose_action_bt_node
+      - nav2_follow_path_action_bt_node
+      - nav2_goal_updated_condition_bt_node
+      - nav2_pipeline_sequence_bt_node
+      - nav2_rate_controller_bt_node
+      # 2026-08-25: thêm cho recovery lùi-rồi-thử-lại — xem navigate_to_pose_safe.xml.
+      - nav2_recovery_node_bt_node
+      - nav2_back_up_action_bt_node
+
+controller_server:
+  ros__parameters:
+    use_sim_time: false
+    # Recompute local path tracking at 10 Hz. Global replanning remains at
+    # 0.5 Hz in the behavior tree so obstacle-map work does not dominate the
+    # control loop.
+    controller_frequency: 10.0
+    failure_tolerance: 0.5
+    min_x_velocity_threshold: 0.01
+    min_y_velocity_threshold: 0.01
+    min_theta_velocity_threshold: 0.01
+    progress_checker_plugin: progress_checker
+    goal_checker_plugins: [goal_checker, alignment_goal_checker]
+    controller_plugins: [FollowPath]
+
+    progress_checker:
+      plugin: nav2_controller::SimpleProgressChecker
+      required_movement_radius: 0.05
+      movement_time_allowance: 15.0
+
+    goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      stateful: true
+      xy_goal_tolerance: 0.10
+      yaw_goal_tolerance: 0.12
+
+    # Box alignment sends short, measured corrections. The normal 10 cm goal
+    # tolerance ends a 15 cm correction after only a few centimetres, leaving
+    # the robot far from the box. Selected only by align_box_no_recovery.xml;
+    # ordinary NavigateToPose goals keep the goal_checker above.
+    alignment_goal_checker:
+      plugin: nav2_controller::SimpleGoalChecker
+      stateful: false
+      xy_goal_tolerance: 0.01
+      yaw_goal_tolerance: 0.03
+
+    FollowPath:
+      plugin: nav2_mppi_controller::MPPIController
+
+      # Humble MPPI requires model_dt to match the 10 Hz controller period.
+      time_steps: 20
+      model_dt: 0.10
+      batch_size: 1000
+      iteration_count: 1
+
+      # MPPI sampling spread: keep the commanded motion gentle before the
+      # downstream velocity smoother/guard applies its hard limits.
+      vx_std: 0.24
+      vy_std: 0.08
+      wz_std: 0.40
+
+      vx_min: -0.40
+      vx_max: 0.40
+      vy_max: 0.15
+      wz_max: 0.80
+
+      temperature: 0.3
+      gamma: 0.015
+
+      prune_distance: 1.5
+      transform_tolerance: 0.20
+
+      motion_model: Omni
+      visualize: false
+      retry_attempt_limit: 3
+      regenerate_noises: true
+
+      critics:
+        - ConstraintCritic
+        - CostCritic
+        - GoalCritic
+        - GoalAngleCritic
+        - PathAlignCritic
+        - PathFollowCritic
+        - PathAngleCritic
+        - PreferForwardCritic
+
+      ConstraintCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 4.0
+
+      CostCritic:
+        enabled: true
+        cost_power: 1
+        # Reduce soft repulsion further for table approach. Compensate the
+        # severe penalties so their weighted costs remain unchanged.
+        cost_weight: 0.25
+        critical_cost: 4800.0
+        # Evaluate the configured G1 polygon, not only base_footprint's center.
+        consider_footprint: true
+        collision_cost: 16000000.0
+        near_goal_distance: 0.5
+
+      GoalCritic:
+        enabled: true
+        cost_power: 1
+        # Near the goal, weak tracking produced 0.03-0.08 m/s commands that
+        # did not reliably overcome the G1 gait deadband. Keep the stronger
+        # goal objective while retaining footprint collision checks.
+        cost_weight: 15.0
+        threshold_to_consider: 0.7
+
+      GoalAngleCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 4.0
+        threshold_to_consider: 0.5
+
+      PathAlignCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 8.0
+        max_path_occupancy_ratio: 0.05
+        trajectory_point_step: 4
+        threshold_to_consider: 0.5
+        # At 0.30 m/s the 2 s horizon reaches roughly twelve 5 cm path points;
+        # keep this below that reach so orientation-aware alignment activates.
+        offset_from_furthest: 8
+        use_path_orientations: true
+
+      PathFollowCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 4.0
+        offset_from_furthest: 5
+        threshold_to_consider: 0.7
+
+      PathAngleCritic:
+        enabled: true
+        cost_power: 1
+        cost_weight: 2.5
+        offset_from_furthest: 4
+        threshold_to_consider: 0.5
+        max_angle_to_furthest: 1.0
+        forward_preference: false
+
+      # GridBased may return reverse segments. Let MPPI follow their supplied
+      # orientations instead of penalizing reverse motion or turning to face it.
+      PreferForwardCritic:
+        enabled: false
+        # Penalizes reverse trajectories; it does not prohibit negative vx.
+        cost_power: 1
+        cost_weight: 6.0
+        threshold_to_consider: 0.5
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      use_sim_time: false
+      update_frequency: 10.0
+      publish_frequency: 2.0
+      global_frame: odom
+      robot_base_frame: base_footprint
+      rolling_window: true
+      width: 4
+      height: 4
+      resolution: 0.05
+      # Conservative cuboid-like G1 walking envelope in base_footprint.
+      # Unitree specifies a 0.20 m thick x 0.45 m wide standing body; this
+      # 0.50 m x 0.55 m polygon also allows for feet, sway, and modest steps.
+      footprint: "[[0.25, 0.275],
+                  [-0.25, 0.275],
+                  [-0.25, -0.275],
+                  [0.25, -0.275]]"
+      transform_tolerance: 0.20
+      plugins: [obstacle_layer, inflation_layer]
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        enabled: true
+        footprint_clearing_enabled: true
+        observation_sources: livox
+        livox:
+          topic: /g1/safety/livox_points
+          data_type: PointCloud2
+          min_obstacle_height: 0.10  # PROVISIONAL: inspect floor/self returns.
+          max_obstacle_height: 1.80
+          obstacle_min_range: 0.10
+          obstacle_max_range: 3.0
+          raytrace_min_range: 0.10
+          raytrace_max_range: 3.5
+          marking: true
+          clearing: true
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        enabled: true
+
+        # G1 footprint inscribed radius is ~0.26 m; keep inflation at or above
+        # it so the costmap does not advertise traversable cells through the
+        # robot footprint.
+        inflation_radius: 0.30
+        cost_scaling_factor: 5.0
+      always_send_full_costmap: false
+
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      use_sim_time: false
+      update_frequency: 1.0
+      publish_frequency: 1.0
+      global_frame: map
+      robot_base_frame: base_footprint
+      rolling_window: true
+      width: 10
+      height: 10
+      resolution: 0.05
+      track_unknown_space: true
+      # Keep global planning collision checks identical to the local costmap.
+      footprint: "[[0.25, 0.275],
+                  [-0.25, 0.275],
+                  [-0.25, -0.275],
+                  [0.25, -0.275]]"
+      transform_tolerance: 0.20
+      plugins: [obstacle_layer, inflation_layer]
+
+      obstacle_layer:
+        plugin: nav2_costmap_2d::ObstacleLayer
+        enabled: true
+        footprint_clearing_enabled: true
+        observation_sources: livox
+        livox:
+          topic: /g1/safety/livox_points
+          data_type: PointCloud2
+          min_obstacle_height: 0.10
+          max_obstacle_height: 1.80
+          obstacle_min_range: 0.10
+          obstacle_max_range: 5.0
+          raytrace_min_range: 0.10
+          raytrace_max_range: 5.5
+          marking: true
+          clearing: true
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        enabled: true
+
+        inflation_radius: 0.30
+        cost_scaling_factor: 5.0
+      always_send_full_costmap: false
+
+planner_server:
+  ros__parameters:
+    use_sim_time: false
+    expected_planner_frequency: 1.0
+    # Keep the differential lattice for ordinary point navigation. Box
+    # alignment selects AlignmentGrid explicitly so a left/right correction
+    # is planned as a holonomic side-step instead of a curving manoeuvre.
+    planner_plugins: [GridBased, AlignmentGrid]
+    GridBased:
+      plugin: nav2_smac_planner/SmacPlannerLattice
+      lattice_filepath: /home/unitree/ACLAB_DEV/BLONG_DEV/unitreeg1_ws/install/g1_nav_bringup/share/g1_nav_bringup/lattices/g1_diff_5cm_r0p4.json
+
+      tolerance: 0.1
+      allow_unknown: true
+      allow_reverse_expansion: true
+      smooth_path: true
+      max_iterations: 1000000
+      max_on_approach_iterations: 1000
+      max_planning_time: 1.5
+      reverse_penalty: 5.0
+      change_penalty: 0.05
+      non_straight_penalty: 1.05
+      cost_penalty: 2.0
+      retrospective_penalty: 0.015
+      rotation_penalty: 2.0
+      analytic_expansion_ratio: 3.5
+      analytic_expansion_max_length: 3.0
+      lookup_table_size: 20.0
+      cache_obstacle_heuristic: false
+
+    AlignmentGrid:
+      plugin: nav2_smac_planner/SmacPlannerLattice
+      lattice_filepath: /opt/ros/humble/share/nav2_smac_planner/sample_primitives/5cm_resolution/0.5m_turning_radius/omni/output.json
+      tolerance: 0.02
+      allow_unknown: true
+      allow_reverse_expansion: true
+      smooth_path: false
+      max_iterations: 1000000
+      max_on_approach_iterations: 1000
+      max_planning_time: 1.5
+      reverse_penalty: 5.0
+      change_penalty: 0.05
+      non_straight_penalty: 1.05
+      cost_penalty: 2.0
+      retrospective_penalty: 0.015
+      rotation_penalty: 2.0
+      analytic_expansion_ratio: 3.5
+      analytic_expansion_max_length: 3.0
+      lookup_table_size: 20.0
+      cache_obstacle_heuristic: false
+
+behavior_server:
+  ros__parameters:
+    use_sim_time: false
+    costmap_topic: local_costmap/costmap_raw
+    footprint_topic: local_costmap/published_footprint
+    cycle_frequency: 10.0
+    behavior_plugins: [wait, backup]
+    wait:
+      plugin: nav2_behaviors/Wait
+    backup:
+      plugin: nav2_behaviors/BackUp
+    global_frame: odom
+    robot_base_frame: base_footprint
+    transform_tolerance: 0.10
+
+
+# Active command path: controller -> smoother -> collision monitor -> guard.
+velocity_smoother:
+  ros__parameters:
+    use_sim_time: false
+    # Interpolate controller updates at 30 Hz. Keep this OPEN_LOOP because the
+    # G1 does not move below its gait deadband: CLOSED_LOOP would repeatedly
+    # observe zero odometry and can prevent the ramp from crossing that
+    # threshold. MPPI remains closed-loop on TF/odometry at 10 Hz.
+    smoothing_frequency: 30.0
+    scale_velocities: false
+    feedback: OPEN_LOOP
+    max_velocity: [0.40, 0.15, 0.80]
+    min_velocity: [-0.40, -0.15, -0.80]
+    max_accel: [0.60, 0.60, 2.50]
+    max_decel: [-0.60, -0.60, -2.50]
+    odom_topic: /odom
+    odom_duration: 0.20
+    deadband_velocity: [0.0, 0.0, 0.0]
+    velocity_timeout: 0.25

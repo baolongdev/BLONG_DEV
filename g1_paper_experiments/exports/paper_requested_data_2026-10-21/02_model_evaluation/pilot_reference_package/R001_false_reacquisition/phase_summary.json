@@ -1,0 +1,314 @@
+{
+  "bag": "/home/unitree/ACLAB_DEV/BLONG_DEV/experiment_data_g1_2026-09-25/pilot_recovery_001_2026-09-25",
+  "duration_s": 68.90934801101685,
+  "phase_markers": {
+    "baseline_unoccluded": {
+      "message_count": 18,
+      "first_time_from_bag_start_s": 17.400038719177246,
+      "last_time_from_bag_start_s": 20.763078451156616
+    },
+    "strong_occlusion": {
+      "message_count": 8,
+      "first_time_from_bag_start_s": 31.89158296585083,
+      "last_time_from_bag_start_s": 33.29093360900879
+    },
+    "recovery_unoccluded": {
+      "message_count": 9,
+      "first_time_from_bag_start_s": 57.75520443916321,
+      "last_time_from_bag_start_s": 59.34650206565857
+    }
+  },
+  "phases": {
+    "baseline": {
+      "paired_pose_count": 105,
+      "translation_error_mm": {
+        "count": 105,
+        "mean": 9.360546628157904,
+        "median": 8.942044921420534,
+        "p95": 9.772863879351865,
+        "min": 7.921504754584287,
+        "max": 18.38424769177137
+      },
+      "rotation_error_box_symmetry_deg": {
+        "count": 105,
+        "mean": 0.977959360250749,
+        "median": 0.9535752617361845,
+        "p95": 1.145712790035767,
+        "min": 0.7109976198431434,
+        "max": 1.6175006601721194
+      },
+      "pair_gap_ms": {
+        "count": 105,
+        "mean": 44.99189286004929,
+        "median": 42.906999588012695,
+        "p95": 83.8231086730957,
+        "min": 0.026226043701171875,
+        "max": 107.58423805236816
+      },
+      "pose_health": {
+        "yolo_confidence": {
+          "count": 105,
+          "mean": 0.9112292749541147,
+          "median": 0.9285281300544739,
+          "p95": 0.9324926376342774,
+          "min": 0.0,
+          "max": 0.9352840185165405
+        },
+        "yolo_cad_iou": {
+          "count": 105,
+          "mean": 0.859800157901087,
+          "median": 0.8716928899323685,
+          "p95": 0.8773184157833713,
+          "min": 0.571134861133266,
+          "max": 0.8796886556545628
+        },
+        "projected_visible_fraction": {
+          "count": 105,
+          "mean": 0.9261160804259413,
+          "median": 0.926468543195334,
+          "p95": 0.9274593066600355,
+          "min": 0.9214783056921478,
+          "max": 0.9283398821218075
+        },
+        "projected_depth_coverage": {
+          "count": 105,
+          "mean": 0.9959103381958462,
+          "median": 0.9960089005050683,
+          "p95": 0.9972264753929766,
+          "min": 0.9879962243316889,
+          "max": 0.9985645933014354
+        }
+      },
+      "status_count": 63,
+      "pose_valid_counts": {
+        "True": 62,
+        "False": 1
+      },
+      "tracking_state_counts": {
+        "tracking": 62,
+        "degraded": 1
+      },
+      "reference_reason_counts": {
+        "OK": 175,
+        "TAG_NOT_FOUND": 13
+      }
+    },
+    "strong_occlusion": {
+      "paired_pose_count": 1,
+      "translation_error_mm": {
+        "count": 1,
+        "mean": 106.18523861152177,
+        "median": 106.18523861152177,
+        "p95": 106.18523861152177,
+        "min": 106.18523861152177,
+        "max": 106.18523861152177
+      },
+      "rotation_error_box_symmetry_deg": {
+        "count": 1,
+        "mean": 2.7577297377259797,
+        "median": 2.7577297377259797,
+        "p95": 2.7577297377259797,
+        "min": 2.7577297377259797,
+        "max": 2.7577297377259797
+      },
+      "pair_gap_ms": {
+        "count": 1,
+        "mean": 66.28155708312988,
+        "median": 66.28155708312988,
+        "p95": 66.28155708312988,
+        "min": 66.28155708312988,
+        "max": 66.28155708312988
+      },
+      "pose_health": {
+        "yolo_confidence": {
+          "count": 1,
+          "mean": 0.8662658929824829,
+          "median": 0.8662658929824829,
+          "p95": 0.8662658929824829,
+          "min": 0.8662658929824829,
+          "max": 0.8662658929824829
+        },
+        "yolo_cad_iou": {
+          "count": 1,
+          "mean": 0.25069995514099647,
+          "median": 0.25069995514099647,
+          "p95": 0.25069995514099647,
+          "min": 0.25069995514099647,
+          "max": 0.25069995514099647
+        },
+        "projected_visible_fraction": {
+          "count": 1,
+          "mean": 0.9944718078060929,
+          "median": 0.9944718078060929,
+          "p95": 0.9944718078060929,
+          "min": 0.9944718078060929,
+          "max": 0.9944718078060929
+        },
+        "projected_depth_coverage": {
+          "count": 1,
+          "mean": 0.9900625279142474,
+          "median": 0.9900625279142474,
+          "p95": 0.9900625279142474,
+          "min": 0.9900625279142474,
+          "max": 0.9900625279142474
+        }
+      },
+      "status_count": 51,
+      "pose_valid_counts": {
+        "False": 50,
+        "True": 1
+      },
+      "tracking_state_counts": {
+        "degraded": 2,
+        "reacquiring": 48,
+        "tracking": 1
+      },
+      "reference_reason_counts": {
+        "TAG_NOT_FOUND": 9,
+        "OK": 142
+      }
+    },
+    "recovery": {
+      "paired_pose_count": 28,
+      "translation_error_mm": {
+        "count": 28,
+        "mean": 81.16331979575105,
+        "median": 80.80822061358222,
+        "p95": 83.71273812853717,
+        "min": 78.83901976801154,
+        "max": 86.80319156222913
+      },
+      "rotation_error_box_symmetry_deg": {
+        "count": 28,
+        "mean": 88.2766166158559,
+        "median": 88.25201693041114,
+        "p95": 88.78003421197543,
+        "min": 86.61798895143514,
+        "max": 88.9680355352157
+      },
+      "pair_gap_ms": {
+        "count": 28,
+        "mean": 45.056802885872976,
+        "median": 46.74100875854492,
+        "p95": 75.72706937789917,
+        "min": 11.116266250610352,
+        "max": 79.87284660339355
+      },
+      "pose_health": {
+        "yolo_confidence": {
+          "count": 28,
+          "mean": 0.9222987805094037,
+          "median": 0.924312949180603,
+          "p95": 0.9290362805128097,
+          "min": 0.8813599944114685,
+          "max": 0.9292657375335693
+        },
+        "yolo_cad_iou": {
+          "count": 28,
+          "mean": 0.5763475375467066,
+          "median": 0.5876570411299961,
+          "p95": 0.5937556179083969,
+          "min": 0.254957507082153,
+          "max": 0.5955180671217699
+        },
+        "projected_visible_fraction": {
+          "count": 28,
+          "mean": 0.7998389543917954,
+          "median": 0.8002411689792651,
+          "p95": 0.8032446688033371,
+          "min": 0.7951541168336652,
+          "max": 0.8069536251496383
+        },
+        "projected_depth_coverage": {
+          "count": 28,
+          "mean": 0.9982129432603642,
+          "median": 0.9983911702228996,
+          "p95": 0.9989130682194869,
+          "min": 0.9936646922482617,
+          "max": 0.9990726907423626
+        }
+      },
+      "status_count": 22,
+      "pose_valid_counts": {
+        "False": 7,
+        "True": 15
+      },
+      "tracking_state_counts": {
+        "reacquiring": 6,
+        "tracking": 15,
+        "degraded": 1
+      },
+      "reference_reason_counts": {
+        "OK": 64,
+        "TAG_NOT_FOUND": 2
+      }
+    }
+  },
+  "tracking": {
+    "valid_duration_s": 39.349504470825195,
+    "invalid_duration_s": 29.27989673614502,
+    "validity_transitions": [
+      {
+        "time_from_bag_start_s": 0.27994680404663086,
+        "pose_valid": true,
+        "tracking_state": "tracking",
+        "state_reason": "registration accepted"
+      },
+      {
+        "time_from_bag_start_s": 30.6977858543396,
+        "pose_valid": false,
+        "tracking_state": "degraded",
+        "state_reason": "detector and CAD masks disagree"
+      },
+      {
+        "time_from_bag_start_s": 31.205912351608276,
+        "pose_valid": true,
+        "tracking_state": "tracking",
+        "state_reason": "health recovered"
+      },
+      {
+        "time_from_bag_start_s": 32.219058990478516,
+        "pose_valid": false,
+        "tracking_state": "degraded",
+        "state_reason": "detector and CAD masks disagree"
+      },
+      {
+        "time_from_bag_start_s": 51.40200233459473,
+        "pose_valid": true,
+        "tracking_state": "tracking",
+        "state_reason": "registration accepted"
+      },
+      {
+        "time_from_bag_start_s": 51.911216735839844,
+        "pose_valid": false,
+        "tracking_state": "degraded",
+        "state_reason": "detector and CAD masks disagree"
+      },
+      {
+        "time_from_bag_start_s": 60.99363422393799,
+        "pose_valid": true,
+        "tracking_state": "tracking",
+        "state_reason": "registration accepted"
+      },
+      {
+        "time_from_bag_start_s": 61.503671169281006,
+        "pose_valid": false,
+        "tracking_state": "degraded",
+        "state_reason": "detector and CAD masks disagree"
+      },
+      {
+        "time_from_bag_start_s": 62.01008057594299,
+        "pose_valid": true,
+        "tracking_state": "tracking",
+        "state_reason": "health recovered"
+      }
+    ],
+    "reported_stable_pose_valid_latency_after_recovery_marker_s": 4.254876136779785
+  },
+  "interpretation": "A reported transition back to pose_valid/tracking is not evidence of physical recovery; compare the recovery-phase pose with the fiducial reference.",
+  "limitations": [
+    "Human occluder motion and DDS phase markers are not hardware-synchronized.",
+    "AprilTag and FoundationPose share the D435i and are not independent-sensor ground truth.",
+    "Some reference frames are unavailable while the tag is transiently occluded."
+  ]
+}

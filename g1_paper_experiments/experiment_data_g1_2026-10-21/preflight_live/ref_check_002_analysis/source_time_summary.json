@@ -1,0 +1,36 @@
+{
+  "trial_id": "ref_check_002_bag",
+  "source_bag": "/home/unitree/ACLAB_DEV/BLONG_DEV/g1_paper_experiments/experiment_data_g1_2026-10-21/preflight_live/ref_check_002_bag",
+  "pairing_method": "nearest RGB source timestamp; no interpolation",
+  "phase_assignment": "RGB source timestamp relative to first DDS phase marker",
+  "event_starts_ns": {},
+  "max_source_skew_ms": 33.0,
+  "foundationpose_pose_valid_messages": 0,
+  "reference_valid_messages": 0,
+  "paired_samples": 0,
+  "rejected": {},
+  "exact_same_source_samples": 0,
+  "record_pair_gap_ms": null,
+  "fp_record_minus_source_ms": null,
+  "reference_record_minus_source_ms": null,
+  "phases": {},
+  "reference_reason_counts": {
+    "TAG_NOT_FOUND": 200
+  },
+  "limitation": "AprilTag and FoundationPose share the same RealSense; the reference is not independent-sensor ground truth. Frame samples within one trial are correlated.",
+  "status_pose_valid_counts": {
+    "False": 66
+  },
+  "status_tracking_state_counts": {
+    "lost": 66
+  },
+  "status_by_phase": {
+    "static": {
+      "n": 66,
+      "pose_valid_counts": {
+        "False": 66
+      },
+      "invalid_duration_s_from_status_intervals": 32.973836362
+    }
+  }
+}

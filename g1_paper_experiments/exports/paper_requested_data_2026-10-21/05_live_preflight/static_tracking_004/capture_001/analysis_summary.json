@@ -1,0 +1,155 @@
+{
+  "capture": {
+    "capture_type": "read_only_stationary_robot_feedback",
+    "no_robot_or_arm_commands_published": true,
+    "requested_duration_s": 15.0,
+    "actual_duration_s": 15.004345091,
+    "sample_period_ms": 50.0,
+    "host_start_time_ns": 1792575155492970813,
+    "host_end_time_ns": 1792575170497315904,
+    "sampled_rows_by_file": {
+      "lowstate_imu.csv": 1,
+      "lowstate_motors.csv": 35,
+      "secondary_imu.csv": 1,
+      "dex3_motors.csv": 0,
+      "dog_odom.csv": 1,
+      "cmd_vel.csv": 192,
+      "safety.csv": 266,
+      "fp_status.csv": 30,
+      "fp_pose.csv": 0
+    },
+    "topics": [
+      "/lf/lowstate",
+      "/lf/secondary_imu",
+      "/lf/dex3/left/state",
+      "/lf/dex3/right/state",
+      "/dog_odom",
+      "/cmd_vel_safe",
+      "/g1/safety/status",
+      "/foundationpose/status",
+      "/foundationpose/pose"
+    ],
+    "timestamp_note": "host receive timestamps are UNIX wall time; LowState tick is preserved. Confirm host/source clock alignment before precise cross-device latency claims.",
+    "limitations": [
+      "This is a short static feedback capture, not an approach or grasp trial.",
+      "Motor array indices are preserved as reported; no joint-name map is inferred here.",
+      "Samples are thinned to the requested receive-time period and are not independent trials."
+    ]
+  },
+  "counts": {
+    "lowstate_imu_samples": 1,
+    "lowstate_motor_joint_rows": 35,
+    "secondary_imu_samples": 1,
+    "dex3_motor_rows": 0,
+    "dog_odom_samples": 1,
+    "cmd_vel_samples": 192,
+    "safety_status_samples": 266,
+    "foundationpose_status_samples": 30,
+    "foundationpose_valid_pose_samples": 0,
+    "adjacent_pose_pairs": 0
+  },
+  "cmd_vel_safe": {
+    "nonzero_samples": 0,
+    "max_abs_component": 0.0
+  },
+  "safety": {
+    "ready_counts": {
+      "False": 157,
+      "True": 109
+    },
+    "reason_counts": {
+      "localization_adapter: waiting for SLAM localization": 51,
+      "healthy": 109,
+      "stop_latched": 57,
+      "waiting for SLAM localization": 49
+    }
+  },
+  "foundationpose": {
+    "session_state_counts": {
+      "warm_idle": 30
+    },
+    "pose_valid_status_counts": {
+      "False": 30
+    },
+    "source_to_host_receive_ms": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "adjacent_translation_delta_mm": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "adjacent_rotation_delta_raw_deg": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "adjacent_rotation_delta_box_D2_symmetry_deg": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "mask_cad_iou": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "depth_coverage": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "visible_fraction": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "pipeline_fps": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    },
+    "cycle_compute_ms": {
+      "n": 0,
+      "mean": null,
+      "median": null,
+      "p95": null,
+      "min": null,
+      "max": null
+    }
+  },
+  "limitations": [
+    "Consecutive-frame pose deltas quantify temporal stability only, not pose accuracy or calibrated uncertainty.",
+    "Frames are correlated observations from one object placement and one camera; they are not independent trials.",
+    "Host receive timestamps and camera source timestamps require clock-consistency verification before precise latency claims.",
+    "No motion command was published; a zero /cmd_vel_safe topic does not independently prove zero physical motion.",
+    "There are too few lowstate/IMU/odometry samples for temporal body/joint-motion claims.",
+    "No valid FoundationPose message was captured; this segment was not a tracking trial."
+  ]
+}

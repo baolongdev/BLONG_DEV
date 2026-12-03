@@ -1,0 +1,5 @@
+<library path="g1_nav_collision">
+  <class type="g1_nav_collision::HardInflationLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Retains high-cost inflation and removes the outer soft-cost halo.</description>
+  </class>
+</library>

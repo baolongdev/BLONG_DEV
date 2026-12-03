@@ -1,0 +1,35 @@
+{
+  "goal": {
+    "id": 24,
+    "state": "aborted",
+    "active": false,
+    "target": {
+      "x": -0.016110541927948523,
+      "y": 0.5296611281385345,
+      "yaw": 1.5707963267948966
+    },
+    "last_event": "result",
+    "message": "source already active",
+    "distance_remaining": 0.12071067839860916,
+    "recoveries": 0,
+    "result_status": 6,
+    "elapsed_s": 28.1
+  },
+  "odom_first": [
+    0.4053895175457001,
+    -0.7381414771080017,
+    -1.6362947974357667e-07,
+    -2.183051037718542e-07
+  ],
+  "odom_last": [
+    0.4056335985660553,
+    -0.7361865639686584,
+    3.2701694863135344e-07,
+    -7.231185605860446e-08
+  ],
+  "odom_displacement": 0.001970091603675975,
+  "safe_samples": 240,
+  "max_safe_speed": 0.0,
+  "max_odom_speed": 1.3242281502484136e-06,
+  "nav_samples": 0
+}

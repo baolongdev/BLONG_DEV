@@ -1,0 +1,28 @@
+[Unit]
+Description=Subscriber-aware aligned Intel RealSense RGB-D DDS publisher
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=unitree
+Group=unitree
+SupplementaryGroups=video plugdev
+WorkingDirectory=/home/unitree/unitreeg1_ws
+Environment=RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+Environment=ROS_DOMAIN_ID=0
+Environment=CYCLONEDDS_URI=file:///home/unitree/unitreeg1_ws/src/g1_nav_bringup/config/cyclonedds_robot.xml
+ExecStart=/home/unitree/unitreeg1_ws/install/realsense_rgbd_service/lib/realsense_rgbd_service/run_realsense_rgbd_service.sh
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=8
+KillSignal=SIGINT
+
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
+ 

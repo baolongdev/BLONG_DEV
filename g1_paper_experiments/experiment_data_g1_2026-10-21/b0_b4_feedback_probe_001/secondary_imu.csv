@@ -1,0 +1,2 @@
+host_receive_time_ns,source,tick,roll_rad,pitch_rad,yaw_rad,quat_x,quat_y,quat_z,quat_w,gyro_x,gyro_y,gyro_z,accel_x,accel_y,accel_z,temperature
+1792584070821807763,/lf/secondary_imu,,0.013518452,-0.024533326,0.10806964,0.99843806,0.0074112737,-0.011883147,0.054086022,-0.0010652643,0.0021305287,-0.0018642126,0.252289,0.0,9.674071,79

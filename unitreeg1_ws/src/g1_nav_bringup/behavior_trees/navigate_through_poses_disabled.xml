@@ -1,0 +1,11 @@
+<!--
+  NavigateThroughPoses is not part of first-goal commissioning. Some Humble
+  builds instantiate this navigator even when a reduced navigator list is
+  configured, so give it a parseable tree that always rejects the action and
+  cannot request motion or recovery behaviors.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <AlwaysFailure name="NavigateThroughPosesDisabled"/>
+  </BehaviorTree>
+</root>

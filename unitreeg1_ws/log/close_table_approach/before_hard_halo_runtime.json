@@ -1,0 +1,48 @@
+{
+  "/controller_server": {
+    "goal_checker.xy_goal_tolerance": 0.02,
+    "FollowPath.vx_max": 0.4,
+    "FollowPath.vx_min": -0.4,
+    "FollowPath.vy_max": 0.15,
+    "FollowPath.wz_max": 0.8,
+    "FollowPath.GoalCritic.cost_weight": 15.0,
+    "FollowPath.CostCritic.cost_weight": 0.25,
+    "FollowPath.CostCritic.critical_cost": 4800.0,
+    "FollowPath.CostCritic.collision_cost": 16000000.0
+  },
+  "/planner_server": {
+    "GridBased.tolerance": 0.02
+  },
+  "/local_costmap/local_costmap": {
+    "footprint": "[[0.1, 0.275], [-0.25, 0.275], [-0.25, -0.275], [0.1, -0.275]]",
+    "footprint_padding": 0.009999999776482582,
+    "inflation_layer.inflation_radius": 0.4,
+    "inflation_layer.cost_scaling_factor": 20.0
+  },
+  "/global_costmap/global_costmap": {
+    "footprint": "[[0.1, 0.275], [-0.25, 0.275], [-0.25, -0.275], [0.1, -0.275]]",
+    "footprint_padding": 0.009999999776482582,
+    "inflation_layer.inflation_radius": 0.4,
+    "inflation_layer.cost_scaling_factor": 20.0
+  },
+  "control": {
+    "ready": true,
+    "armed": true,
+    "fsm_id": 500,
+    "owner": "ai",
+    "bridge_state": "stopped",
+    "fault": ""
+  },
+  "/local_costmap/costmap_raw": {
+    "soft_1_199": 1572,
+    "yellow_200_252": 294,
+    "inscribed_253": 1765,
+    "obstacle_254": 1590
+  },
+  "/global_costmap/costmap_raw": {
+    "soft_1_199": 6076,
+    "yellow_200_252": 790,
+    "inscribed_253": 5508,
+    "obstacle_254": 3969
+  }
+}

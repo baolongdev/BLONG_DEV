@@ -1,0 +1,8 @@
+{
+  "topic": "/camera/aligned/color/compressed",
+  "source_timestamp_ns": 1792567801938426468,
+  "frame_id": "camera_color_optical_frame",
+  "width": 640,
+  "height": 480,
+  "capture_host_epoch_ns": 1792567802197907903
+}

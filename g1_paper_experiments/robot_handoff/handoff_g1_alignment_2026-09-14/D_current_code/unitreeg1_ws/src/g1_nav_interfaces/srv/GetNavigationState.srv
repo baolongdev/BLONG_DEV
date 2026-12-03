@@ -1,0 +1,7 @@
+---
+string state
+bool goal_active
+geometry_msgs/PoseStamped goal
+float64 distance_remaining_m
+float64 navigation_time_s
+string reason

@@ -1,0 +1,6 @@
+{
+  "FollowPath.CostCritic.cost_weight": 1.0,
+  "FollowPath.CostCritic.critical_cost": 1200.0,
+  "FollowPath.CostCritic.collision_cost": 4000000.0,
+  "FollowPath.CostCritic.consider_footprint": true
+}

@@ -1,0 +1,23 @@
+[Unit]
+Description=Dry-run FoundationPose box alignment controller
+Wants=network-online.target foundationpose.service g1-nav-controller.service
+After=network-online.target foundationpose.service g1-nav-controller.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=unitree
+Group=unitree
+WorkingDirectory=/home/unitree/unitreeg1_ws
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/unitree/unitreeg1_ws/scripts/run_g1_box_alignment.sh
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=20
+KillMode=mixed
+KillSignal=SIGINT
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

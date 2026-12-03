@@ -1,0 +1,18 @@
+<!-- Alignment-only tree.
+
+     Deliberately no RecoveryNode and no BackUp behavior: a failed fine
+     adjustment returns control to box_alignment.py, which remeasures the box
+     before deciding whether to retry. Normal NavigateToPose goals continue to
+     use g1_nav_bringup's default recovery tree.
+-->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <PipelineSequence name="AlignBoxWithReplanning">
+      <RateController hz="0.5">
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="AlignmentGrid"/>
+      </RateController>
+      <FollowPath path="{path}" controller_id="FollowPath"
+                  goal_checker_id="alignment_goal_checker"/>
+    </PipelineSequence>
+  </BehaviorTree>
+</root>
