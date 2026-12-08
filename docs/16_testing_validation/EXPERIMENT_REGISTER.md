@@ -1,0 +1,20 @@
+# Sổ thử nghiệm và manifest bằng chứng
+
+> Cập nhật 2026-12-08 · TEST-02 · Revision `290c1b0fc1d32f7da332255745079185e215e235` · Dữ liệu và đo lịch sử
+
+Quy ước ID RX dùng cho hồ sơ thí nghiệm. Claim dùng [Evidence ID E01–E11](../inventory/EVIDENCE_INDEX.md). Revision ở đầu trang là snapshot nơi tìm thấy artifact. Software commit tại lúc capture chỉ ghi khi artifact xác nhận. Các hàng thiếu commit tại runtime để ở mức UNKNOWN, kể cả khi logs tên file giống checkout hiện tại.
+
+| ID / ngày | Module và mục tiêu | Môi trường, config và số mẫu | Kết quả và giới hạn | Artifact |
+| --- | --- | --- | --- | --- |
+| RX-01 · 25/09/2026 | PER-03, pilot tĩnh nhiều phiên | RGB-D static pilot, thử nghiệm theo setup trong comparison, pin software UNKNOWN | So tính ổn định theo cảnh. Các mẫu trong một capture có tương quan và cần giữ tách source stamp | [PILOT_STATIC_COMPARISON](../../g1_paper_experiments/experiment_data_g1_2026-09-25/PILOT_STATIC_COMPARISON.md) |
+| RX-02 · 25/09/2026 | TEST-01, ghi recovery | Recorder bị job control dừng trước subscribe | ATTEMPT EXCLUDED. Không thu được experimental phase | [FAILED_ATTEMPT](../../g1_paper_experiments/experiment_data_g1_2026-09-25/pilot_recovery_001_failed_start_2026-09-25/FAILED_ATTEMPT.md) |
+| RX-03 · 21/10 và tổng hợp 23/10/2026 | CAL-01, camera–body fit và vị trí holdout | CAL05, operator survey, yaw chưa survey. Timing-corrected có 88 frame đã ghép | Candidate median/p95 17,04/17,29 mm ở fit/holdout được tổng hợp. Timing-corrected 15,33/17,29 mm. Candidate chưa deploy | [Holdout E04](../../g1_paper_experiments/experiment_data_g1_2026-10-21/calibration/CAL05_SPATIAL_HOLDOUT_REVIEW.md) |
+| RX-04 · 23/10/2026 | PER-01/03, sync và pose tĩnh | D435i và FoundationPose, 34,485 s, 92 unique source frames | 92/92 valid và ID depth/RGB khớp. Worker compute median/p95 363,348/450,604 ms. Không có independent pose reference | [Báo cáo capture](../../g1_paper_experiments/experiment_data_g1_2026-10-23/RGBD_SYNC_AND_TRACKING_2026-10-23.md) · [Summary JSON](../../g1_paper_experiments/experiment_data_g1_2026-10-23/rgbd_tracking_capture_001_2026-10-23/POSE_ANALYSIS_summary.json) |
+| RX-05 · 23/10/2026 | MAP-02 và BOX-01, recovery và stance dry-run | Vendor SLAM odom, khoảng 8 s sau khôi phục. Nav lifecycle chưa configured | Odom khoảng 9,97 Hz, TF và health phục hồi. Dry-run đề xuất primitive, 0 thực thi | [Recovery](../../g1_paper_experiments/experiment_data_g1_2026-10-23/SLAM_RECOVERY_2026-10-23.md) · [Dry-run](../../g1_paper_experiments/experiment_data_g1_2026-10-23/ALIGNMENT_DRY_RUN_2026-10-23.md) |
+| RX-06 · 23/10/2026 | MAN-01, live pre-grasp | IK40MM-START-002, gate 40 mm/40°, một exploratory attempt từ start posture | Controller reported completion, operator gap trái/phải 12/8 mm. Không có mốc thước 3D và không kiểm grasp/lift | [Trial log](../../g1_paper_experiments/experiment_data_g1_2026-10-23/IK_GATE40MM_STARTPOSE_TRIAL_002_2026-10-23.md) |
+| RX-07 · hồi cứu 21/10/2026 | BOX-02, so B0–B4 | 496 authorized/attempted theo operator, 460 completions theo pre-grasp quan sát. Tập per-trial không có | B4 85/94, không hỗ trợ tuyên bố cải thiện completion. Không gộp với RX-06 hoặc dùng làm grasp rate | [Aggregate E10](../../g1_paper_experiments/exports/OPERATOR_AGGREGATE_B0_B4_2026-10-21.md) |
+| RX-08 · phiên ghi trong log | NAV-02, close-table/payload | Nhiều probe với hình học, speed/costmap khác nhau | Dùng từng probe cho điều kiện tương ứng, không tổng hợp thành task success | [Log E06](../../unitreeg1_ws/log/close_table_approach/README.md) |
+
+## Phục hồi và kiểm nguồn
+
+Dữ liệu lớn dùng các phần tải kèm chỉ ra ở [manifest](../../DU_LIEU_BAN_GIAO.txt) và [hướng dẫn khôi phục](../../README.md). Sử dụng checksum có sẵn khi tải. Đối với JSON/CSV nhỏ, dùng blob ID từ revision gốc hoặc lập SHA-256 tại lần chuyển giao đã được phép. Không tính checksum tất cả bag nhiều GiB trong phiên tài liệu. Để tạo hồ sơ trial mới, giữ Experiment ID, ngày/múi giờ, module, mục tiêu, hardware+mount, commit/dirty state, config snapshot và hash model/map, clock contract, sampling unit, raw path, phân tích phiên bản định danh, kết quả đối chứng, dừng/lỗi, limitations và người duyệt.

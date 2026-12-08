@@ -1,0 +1,18 @@
+# Cơ sở dữ liệu lỗi và trial bị loại
+
+> Cập nhật 2026-12-08 · TEST-03 · Revision `290c1b0fc1d32f7da332255745079185e215e235` · Lỗi lịch sử và inference phân biệt theo từng hàng
+
+Giữ cả trial thất bại, an toàn dừng đúng và trial chưa chạy trong hồ sơ gốc. Kết luận nguyên nhân chỉ theo log/capture có điều kiện tương ứng.
+
+| ID | Module · symptom và context | Evidence / status root cause | Impact và current workaround đã ghi | Đề xuất kiểm chứng / source |
+| --- | --- | --- | --- | --- |
+| FL-01 | RX-02, recorder dừng trước khi subscribe | E4 job control được ghi, không có experimental phase | Không dùng attempt làm kết quả. Phiên được thay bằng recovery tiếp theo | Xác nhận recorder nhận metadata và mẫu trước bắt đầu. [Log](../../g1_paper_experiments/experiment_data_g1_2026-09-25/pilot_recovery_001_failed_start_2026-09-25/FAILED_ATTEMPT.md) |
+| FL-02 | RX-05, DDS endpoint SLAM thấy được nhưng không có odom | E09 ghi mapping inactive. Nguyên nhân vì sao inactive chưa có | Mapping được kích hoạt trong phiên lịch sử, TF/health trở lại. Nav2 vẫn unconfigured | Phân tầng readiness, verify topic activity trước consumer và lifecycle riêng. [Log](../../g1_paper_experiments/experiment_data_g1_2026-10-23/SLAM_RECOVERY_2026-10-23.md) |
+| FL-03 | E03, preflight IK reject khi điều kiện tạo target chưa đạt | Report ghi nhiều reject và sửa dimension/upright logic. Mức đóng góp từng nguồn chưa nhất quán | Nghiệm tính lại có lúc pass mà không dispatch, cần giữ phân loại | Ghi exact input pose/size/transform trước solve và residual/reason per-side. [Retest](../../g1_paper_experiments/experiment_data_g1_2026-10-23/IK_DIMENSION_FIX_AND_LIVE_RETEST_2026-10-23.md) |
+| FL-04 | RX-06, detector bbox vắng dù tracker báo pose valid | Log trial ghi confidence 0 và miss streak. Không có atomic snapshot solver | Không gán pose diagnostic sau dispatch cho solver input | Capture ID đầu vào tại solve, output và actuator event chung trial ID. [Trial](../../g1_paper_experiments/experiment_data_g1_2026-10-23/IK_GATE40MM_STARTPOSE_TRIAL_002_2026-10-23.md) |
+| FL-05 | RX-08, mang tải ảnh hưởng clearance/đường dự kiến | E06 ghi các probe, nguyên nhân thay đổi theo geometry | Dùng profile carry và kiểm costmap/cloud. Vẫn có vùng mù và đồ vật sát mép | Đo cloud trước/sau, footprint effective, vật cản thật gần polygon và passability. [Log](../../unitreeg1_ws/log/close_table_approach/README.md) |
+| FL-06 | Mất correction sau jump | E1, comment/code mô tả baseline cũ có thể kẹt, chưa có log trial độc lập gắn exact commit | Nhánh current dùng duration gate cho candidate tương đồng | Tạo fixture jumps nhiễu và relocalization đã khảo sát, so TF/costmap. [Adapter](../../unitreeg1_ws/src/g1_nav_safety/src/localization_adapter_node.cpp#L280) |
+| FL-07 | Cleanup footprint/inflation trả lỗi | E1, nhánh log-restore hiện có. Chưa có incident log đảm bảo root cause | Operator xác nhận profile sau tác vụ. Return task result và log cleanup có thể khác | Tái hiện offline bằng fault injection costmap service. [Managed motion](../../web_dashboard/backend/drivers/managed_motion.py#L315) |
+| FL-08 | Stop runner OK nhưng thread còn chạy | E1, stop join timeout giữ `running` và trạng thái `stopping` | Không start graph tiếp, đợi xác nhận driver và safe state | Test fake driver blocked, xác minh no parallel owner. [Stop](../../web_dashboard/backend/drivers/script_runner.py#L1020) |
+
+Không tái chạy lệnh gây tác động từ log. Mọi ghi bổ sung nêu stop condition, kết quả dự kiến, kết quả đo và bằng chứng giải thích nguyên nhân. [Triage](../17_troubleshooting/DIAGNOSTIC_MATRICES.md) · [Sổ thử nghiệm](EXPERIMENT_REGISTER.md).
